@@ -4,8 +4,9 @@ import { collegeEmailDomains, matchesCollegeEmail } from "@/lib/college-email";
 import { getCollege, isRegistrationCollege } from "@/lib/colleges";
 
 /**
- * Phone numbers are stored in a light E.164-ish form: an optional leading `+`
- * followed by 7-15 digits. Users can type spaces, dashes, parentheses, etc.
+ * Phone numbers are stored in E.164-ish form. Users can type spaces, dashes,
+ * parentheses, etc. US numbers may be entered in the common domestic format;
+ * international numbers must include their leading `+` country code.
  */
 export function normalizePhone(value: string): string {
   const trimmed = value.trim();
@@ -14,8 +15,14 @@ export function normalizePhone(value: string): string {
   return `${trimmed.startsWith("+") ? "+" : ""}${digits}`;
 }
 
+/**
+ * Validates US numbers and reasonable international E.164-style numbers.
+ * Accepts common formats such as 5551234567, (555) 123-4567, +15551234567,
+ * and +44 20 7946 0958.
+ */
 export function isValidPhone(value: string): boolean {
-  return /^\+?\d{7,15}$/.test(normalizePhone(value));
+  const normalized = normalizePhone(value);
+  return /^(?:\d{10}|\+1\d{10}|\+[2-9]\d{6,14})$/.test(normalized);
 }
 
 const NAME_MAX = 120;
@@ -87,8 +94,8 @@ const parentFields = {
   email: requiredEmail("email address"),
   phone: phoneField("Parent 1 phone number"),
   parent2Name: optionalText(),
-  parent2Phone: phoneField("Parent 2 phone number", false),
   parent2Email: optionalEmail("email address"),
+  parent2Phone: phoneField("Parent 2 phone number", false),
 };
 
 type ParentFieldValues = {
@@ -119,8 +126,11 @@ function validateParent2(
 
 const passwordField = z
   .string()
-  .min(8, { error: "Password must be at least 8 characters." })
-  .max(72, { error: "Password must be 72 characters or fewer." });
+  .min(15, { error: "Password must be at least 15 characters." })
+  .max(72, { error: "Password must be 72 characters or fewer." })
+  .refine((value) => /[a-z]/.test(value), { error: "Password must contain at least one lowercase letter." })
+  .refine((value) => /[A-Z]/.test(value), { error: "Password must contain at least one uppercase letter." })
+  .refine((value) => /[0-9]/.test(value), { error: "Password must contain at least one number." });
 
 const confirmPasswordField = z
   .string()
@@ -230,6 +240,27 @@ function validateStudentEmails(
   });
 }
 
+function validateParentNotSameAsStudents(
+  parentEmail: string,
+  students: Array<{ email: string }>,
+  ctx: z.RefinementCtx,
+  prefix: Array<string | number> = [],
+) {
+  const parentEmailLower = parentEmail.trim().toLowerCase();
+
+  students.forEach((student, index) => {
+    const studentEmail = student.email.trim().toLowerCase();
+
+    if (parentEmailLower === studentEmail) {
+      ctx.addIssue({
+        code: "custom",
+        path: [...prefix, index, "email"],
+        message: "Parent email cannot be the same as student email.",
+      });
+    }
+  });
+}
+
 const registrationShape = {
   parent: z.object(parentFields),
   students: z
@@ -244,6 +275,7 @@ export const registrationSchema = z
   .superRefine((value, ctx) => {
     validateParent2(value.parent, ctx, ["parent"]);
     validateStudentEmails(value.students, ctx, ["students"]);
+    validateParentNotSameAsStudents(value.parent.email, value.students, ctx, ["parent", "students"]);
   });
 
 /** Full sign-up shape: registration plus Clerk account credentials. */

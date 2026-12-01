@@ -162,6 +162,13 @@ export function RegistrationForm({
     setFieldErrors({});
   }
 
+  function scrollToElement(element: HTMLElement) {
+    const header = document.querySelector("header") as HTMLElement;
+    const headerHeight = header ? header.clientHeight : 0;
+    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+    window.scrollTo({ top: elementPosition, behavior: "smooth" });
+  }
+
   function showErrors(errors: Record<string, string>) {
     setFieldErrors(errors);
     setFormError(
@@ -171,7 +178,14 @@ export function RegistrationForm({
     );
 
     const firstPath = Object.keys(errors)[0];
-    if (firstPath) setTab(tabForField(firstPath));
+    if (firstPath) {
+      setTab(tabForField(firstPath));
+      // Scroll to the first error field
+      const errorElement = document.getElementById(firstPath) as HTMLElement;
+      if (errorElement) {
+        scrollToElement(errorElement);
+      }
+    }
   }
 
   function continueToStudents() {

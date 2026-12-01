@@ -16,7 +16,7 @@ function formatDate(value?: number | null) {
   return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(value);
 }
 
-const yearLabels = ["", "1st year", "2nd year", "3rd year", "4th year"];
+const yearLabels = ["", "Freshman", "Sophomore", "Junior", "Senior"];
 
 function StudentCard({
   student,

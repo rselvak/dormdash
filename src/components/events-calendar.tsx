@@ -14,10 +14,23 @@ import { CalendarTimeGrid, calendarEventTime } from "@/components/calendar-time-
 
 import { EventColorPicker } from "@/components/event-color-picker";
 import { eventColorStyle } from "@/lib/event-color";
+import { RESPONSE_DEADLINE_ERROR } from "@/lib/event-schedule";
 
 import { EventDetailsDialog } from "@/components/event-details-dialog";
 import { ShareToWhatsApp, type ShareableEvent } from "@/components/share-to-whatsapp";
-import { type CalendarEvent as Event, type EventType, eventTypes as types, localDate, scheduleInput, eventDateLabel, eventDay, toLocalInput, readApi } from "@/lib/event-ui";
+import { type CalendarEvent as Event, type EventType, eventTypes as types, defaultEventName, eventFormDateLabel, localDate, scheduleInput, eventDateLabel, eventDay, toLocalInput, readApi } from "@/lib/event-ui";
+
+function setRequiredFieldMessage(event: React.FormEvent<HTMLFormElement>) {
+  const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  if (field.validity?.valueMissing) {
+    field.setCustomValidity(`Please fill ${field.dataset.fieldName || "this field"}.`);
+  }
+}
+
+function clearFieldMessage(event: React.FormEvent<HTMLFormElement>) {
+  const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  field.setCustomValidity("");
+}
 
 export function EventsCalendar() {
   const [month,setMonth]=useState(()=>new Date());
@@ -31,9 +44,13 @@ export function EventsCalendar() {
   const [error,setError]=useState("");
   const [selected,setSelected]=useState<string|null>(null);
   const createFormRef=useRef<HTMLDivElement>(null);
+  const errorRef=useRef<HTMLParagraphElement>(null);
   useEffect(()=>{
     if(selected){createFormRef.current?.scrollIntoView({behavior:"smooth",block:"start"});createFormRef.current?.querySelector<HTMLSelectElement>("select")?.focus({preventScroll:true});}
   },[selected]);
+  useEffect(()=>{
+    if(error) errorRef.current?.scrollIntoView({behavior:"smooth",block:"center"});
+  },[error]);
   const [saving,setSaving]=useState(false);
   const [createdEvent,setCreatedEvent]=useState<ShareableEvent|null>(null);
   const [activeId,setActiveId]=useState<string|null>(null);
@@ -116,13 +133,15 @@ export function EventsCalendar() {
   async function save(e:React.FormEvent) {
     e.preventDefault();setSaving(true);setError("");
     try {
-      if(!canCreateSchedule(scheduleInput(dateTime,allDay,dueAt)))throw new Error("Choose a date and time that is not in the past.");
+      const schedule = scheduleInput(dateTime,allDay,dueAt);
+      if(schedule.dueAt && new Date(schedule.dueAt) > new Date(schedule.startsAt)) throw new Error(RESPONSE_DEADLINE_ERROR);
+      if(!canCreateSchedule(schedule))throw new Error("Choose a date and time that is not in the past.");
       if(type==="COLLEGE_PICKUP"&&!services.length)throw new Error("Choose at least one service offered.");
       const body={
         selectedStop:type==="BUSPOOL"?selectedStop:null,
         waitingListAllowed,maxWaitingList:waitingListAllowed&&maxWaitingList!==""?Number(maxWaitingList):null,
-        name,origin:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)?origin.trim():null,destination:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)?destination.trim():null,transportType:type==="VANPOOL"?transportType:null,busStops:type==="BUSPOOL"?busStops.map(stop=>stop.trim()):[],instructions:instructions.trim()||null,color:eventColor,college,dorm:dorm.trim()||null,major:major.trim()||null,type,services:type==="COLLEGE_PICKUP"?services:[],status,paymentRequired,maxParticipants:Number(maxParticipants),
-        ...scheduleInput(dateTime,allDay,dueAt),
+         name:name.trim()||(type ? defaultEventName(type,college) : ""),origin:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)?origin.trim():null,destination:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)?destination.trim():null,transportType:type==="VANPOOL"?transportType:null,busStops:type==="BUSPOOL"?busStops.map(stop=>stop.trim()):[],instructions:instructions.trim()||null,color:eventColor,college,dorm:dorm.trim()||null,major:major.trim()||null,type,services:type==="COLLEGE_PICKUP"?services:[],status,paymentRequired,maxParticipants:Number(maxParticipants),
+         ...schedule,
         timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,
         totalCostCents:paymentRequired&&totalCost!==""?Math.round(Number(totalCost)*100):null,
         individualCostCents:paymentRequired&&individualCost!==""?Math.round(Number(individualCost)*100):null,
@@ -178,7 +197,7 @@ export function EventsCalendar() {
       </div>
     </div>}
     {loading&&<p className="mt-3 text-sm text-muted">Loading events...</p>}
-    {error&&<p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}
+     {error&&<p ref={errorRef} role="alert" tabIndex={-1} className="mt-3 text-sm text-red-600">{error}</p>}
     {createdEvent&&!selected&&<div className="mt-4 rounded-xl border border-green-600 bg-green-50 p-4 dark:bg-green-950/20">
       <p role="status" className="mb-2 text-sm font-medium">{createdEvent.name} created{createdEvent.status==="DRAFT"?" as a private draft":" and published"}.</p>
       {createdEvent.status==="PUBLISHED"?<><ShareToWhatsApp event={createdEvent} isOwner/><p className="mt-2 text-xs text-muted">Choose a WhatsApp chat or group, then tap Send. Recipients sign in to view the event.</p></>:<p className="text-sm text-muted">Publish your event to share it on WhatsApp.</p>}
@@ -191,28 +210,28 @@ export function EventsCalendar() {
     </section>}
     {activeId&&<EventDetailsDialog key={activeId} eventId={activeId} colleges={colleges} onClose={()=>setActiveId(null)} onChanged={load}/>}
     {selected&&<div ref={createFormRef} className="mt-6 scroll-mt-6 rounded-xl border-2 border-accent border-l-4 bg-accent/5 p-4">
-      <div className="mb-4 flex items-center justify-between"><h3 className="font-semibold">Create event  |  {selected}</h3><button type="button" onClick={()=>setSelected(null)} aria-label="Close event form">Close</button></div>
-      <form onSubmit={save} className="grid gap-4 sm:grid-cols-2">
-        <label className="text-sm">Event type *<select required value={type} onChange={e=>{setType(e.target.value as EventType);setServices([])}} className="mt-1 w-full rounded-lg border border-border bg-background p-2"><option value="">Select event type</option>{types.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></label>
-        <label className="text-sm">Event name<input required maxLength={160} value={name} onChange={e=>setName(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
-        <label className="text-sm">College *<select required value={college} onChange={e=>{setCollege(e.target.value);setDorm("");setMajor("")}} className="mt-1 w-full rounded-lg border border-border bg-background p-2"><option value="">Select college</option>{colleges.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
+       <div className="mb-4 flex items-center justify-between"><h3 className="font-semibold">Create event  |  {eventFormDateLabel(selected)}</h3><button type="button" onClick={()=>setSelected(null)} aria-label="Close event form">Close</button></div>
+       <form onSubmit={save} onInvalid={setRequiredFieldMessage} onChange={clearFieldMessage} className="grid gap-4 sm:grid-cols-2">
+         <label className="text-sm">Event type *<select required data-field-name="Event type" value={type} onChange={e=>{setType(e.target.value as EventType);setServices([])}} className="mt-1 w-full rounded-lg border border-border bg-background p-2"><option value="">Select event type</option>{types.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></label>
+         <label className="text-sm">Event name (optional)<input maxLength={160} value={name} onChange={e=>setName(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
+         <label className="text-sm">College *<select required data-field-name="College" value={college} onChange={e=>{setCollege(e.target.value);setDorm("");setMajor("")}} className="mt-1 w-full rounded-lg border border-border bg-background p-2"><option value="">Select college</option>{colleges.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
         <label className="text-sm">Major (optional)<select disabled={!college} value={major} onChange={e=>setMajor(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2 disabled:opacity-50"><option value="">{college?"All majors":"Choose a college first"}</option>{major&&!majorOptions.includes(major)&&<option value={major}>{major} (previously saved)</option>}{majorOptions.map(m=><option key={m} value={m}>{m}</option>)}</select></label>
         {["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)&&<RidePoolFields origin={origin} destination={destination} onOriginChange={setOrigin} onDestinationChange={setDestination}/> }
         <TransportFields type={type} transportType={transportType} busStops={busStops} onTransportType={setTransportType} onBusStops={setBusStops} selectedStop={selectedStop} onSelectedStop={setSelectedStop}/>
         {type==="COLLEGE_PICKUP"&&<TripServiceChoices value={services} onChange={setServices}/>}
-        <label className="text-sm sm:col-span-2">Instructions (optional)<textarea rows={4} maxLength={4000} value={instructions} onChange={e=>setInstructions(e.target.value)} placeholder="Add meeting points, package handover details, or other instructions." className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
-        <EventColorPicker value={eventColor} onChange={setEventColor}/>
-        <div className="sm:col-span-2"><DormSelect key={college} college={college} value={dorm} onChange={setDorm} label="Dorm (optional)" inlineOther/></div>
+         <div className="sm:col-span-2"><DormSelect key={college} college={college} value={dorm} onChange={setDorm} label="Dorm (optional)" inlineOther/></div>
         <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={allDay} onChange={e=>setAllDay(e.target.checked)}/> All day event</label>
-        {allDay&&<label className="text-sm">Event date *<input required type="date" min={new Date().toLocaleDateString("en-CA")} value={dateTime.slice(0,10)} onChange={e=>setDateTime(e.target.value+"T00:00")} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>}
+         {allDay&&<label className="text-sm">Event date *<input required data-field-name="Event date" type="date" min={new Date().toLocaleDateString("en-CA")} value={dateTime.slice(0,10)} onChange={e=>setDateTime(e.target.value+"T00:00")} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>}
         {!allDay&&<>
-        <label className="text-sm">Event date and time<input required type="datetime-local" min={toLocalInput(new Date().toISOString()).slice(0,16)} value={dateTime} onChange={e=>setDateTime(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
+         <label className="text-sm">Event date and time<input required data-field-name="Event date and time" type="datetime-local" min={toLocalInput(new Date().toISOString()).slice(0,16)} value={dateTime} onChange={e=>setDateTime(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
         </>}
         <label className="text-sm">Respond to event by (optional)<input type="datetime-local" value={dueAt} onChange={e=>setDueAt(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
-        <label className="text-sm">{type==="COLLEGE_PICKUP"?"Max Passengers for Carpool":"Max participants"} *<input required type="number" min={1} max={10000} value={maxParticipants} onChange={e=>setMaxParticipants(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
+         <label className="text-sm">{type==="COLLEGE_PICKUP"?"Max Passengers for Carpool":"Max participants"} *<input required data-field-name={type==="COLLEGE_PICKUP"?"Max passengers for carpool":"Max participants"} type="number" min={1} max={10000} value={maxParticipants} onChange={e=>setMaxParticipants(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
         <label className="flex items-center gap-2 self-end rounded-lg border border-border p-2 text-sm"><input type="checkbox" checked={waitingListAllowed} onChange={e=>setWaitingListAllowed(e.target.checked)}/> Is Waiting List Allowed</label>
         {waitingListAllowed&&<label className="text-sm">Max Number in Waiting List (optional)<input type="text" inputMode="numeric" pattern="[0-9]*" maxLength={10} value={maxWaitingList} onChange={e=>{if(/^\d*$/.test(e.target.value))setMaxWaitingList(e.target.value)}} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/><span className="mt-1 block text-xs text-muted">Leave blank for no limit.</span></label>}
-        <label className="text-sm">Visibility<select value={status} onChange={e=>setStatus(e.target.value as "DRAFT"|"PUBLISHED")} className="mt-1 w-full rounded-lg border border-border bg-background p-2"><option value="DRAFT">Draft (private)</option><option value="PUBLISHED">Published (shared)</option></select></label>
+         <label className="text-sm sm:col-span-2">Instructions (optional)<textarea rows={4} maxLength={4000} value={instructions} onChange={e=>setInstructions(e.target.value)} placeholder="Add meeting points, package handover details, or other instructions." className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>
+         <EventColorPicker value={eventColor} onChange={setEventColor}/>
+         <label className="text-sm">Visibility<select value={status} onChange={e=>setStatus(e.target.value as "DRAFT"|"PUBLISHED")} className="mt-1 w-full rounded-lg border border-border bg-background p-2"><option value="DRAFT">Draft (private)</option><option value="PUBLISHED">Published (shared)</option></select></label>
         <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={paymentRequired} onChange={e=>setPaymentRequired(e.target.checked)}/> Payment required</label>
         {paymentRequired&&<><label className="text-sm">Total cost ($)<input type="number" min={0} step=".01" value={totalCost} onChange={e=>setTotalCost(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label><label className="text-sm">Individual cost ($)<input type="number" min={0} step=".01" value={individualCost} onChange={e=>setIndividualCost(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label></>}
         <div className="sm:col-span-2"><button type="submit" disabled={saving} className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-foreground disabled:opacity-50">{saving?"Saving...":"Create event"}</button></div>
