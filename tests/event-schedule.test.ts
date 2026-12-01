@@ -32,7 +32,10 @@ describe("all-day events",()=>{
   it("labels all-day dates in the event's timezone",()=>{
     expect(eventDateLabel({allDay:true,startsAt:"2026-11-15T08:00:00Z",timeZone:"America/Los_Angeles"})).toBe("11/15/2026 · All day");
   });
-  it("allows an all-day response deadline during the event day",()=>{
-    expect(schema.safeParse({allDay:true,startsAt:"2026-11-15T00:00:00Z",endsAt:"2026-11-16T00:00:00Z",dueAt:"2026-11-15T12:00:00Z"}).success).toBe(true);
+  it("rejects a response deadline later than the event date and time",()=>{
+    const result=schema.safeParse({allDay:true,startsAt:"2026-11-15T00:00:00Z",endsAt:"2026-11-16T00:00:00Z",dueAt:"2026-11-15T12:00:00Z"});
+    expect(result.success).toBe(false);
+    if (result.success) return;
+    expect(result.error.issues).toContainEqual(expect.objectContaining({path:["dueAt"],message:expect.stringContaining("cannot be later than the event date and time")}));
   });
 });

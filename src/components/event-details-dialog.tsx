@@ -13,7 +13,20 @@ import { DormSelect } from "@/components/dorm-select";
 import { EventColorPicker } from "@/components/event-color-picker";
 import { getCollegeMajors } from "@/lib/colleges";
 import { eventColorStyle } from "@/lib/event-color";
-import { type CalendarEvent as Event, type EventType, eventTypes as types, toLocalInput, scheduleInput, eventDateLabel, eventDay, readApi } from "@/lib/event-ui";
+import { type CalendarEvent as Event, type EventType, eventTypes as types, defaultEventName, toLocalInput, scheduleInput, eventDateLabel, eventDay, readApi } from "@/lib/event-ui";
+import { RESPONSE_DEADLINE_ERROR } from "@/lib/event-schedule";
+
+function setRequiredFieldMessage(event: React.FormEvent<HTMLFormElement>) {
+  const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  if (field.validity?.valueMissing) {
+    field.setCustomValidity(`Please fill ${field.dataset.fieldName || "this field"}.`);
+  }
+}
+
+function clearFieldMessage(event: React.FormEvent<HTMLFormElement>) {
+  const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  field.setCustomValidity("");
+}
 
 export function EventDetailsDialog({ eventId: activeId, colleges, onClose, onChanged }: { eventId: string; colleges: string[]; onClose: () => void; onChanged: () => Promise<void> }) {
   const [detail,setDetail]=useState<Event|null>(null);
@@ -76,14 +89,16 @@ export function EventDetailsDialog({ eventId: activeId, colleges, onClose, onCha
     setPanelError("");
 
     try {
-      if(!canCreateSchedule(scheduleInput(dateTime,allDay,dueAt)))throw new Error("Choose a date and time that is not in the past.");
+       const schedule = scheduleInput(dateTime,allDay,dueAt);
+       if(schedule.dueAt && new Date(schedule.dueAt) > new Date(schedule.startsAt)) throw new Error(RESPONSE_DEADLINE_ERROR);
+       if(!canCreateSchedule(schedule))throw new Error("Choose a date and time that is not in the past.");
       if(type==="COLLEGE_PICKUP"&&!services.length)throw new Error("Choose at least one service offered.");
       await readApi(
         await fetch(`/api/events/${encodeURIComponent(activeId)}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            name,origin:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)?origin.trim():null,destination:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)?destination.trim():null,transportType:type==="VANPOOL"?transportType:null,busStops:type==="BUSPOOL"?busStops.map(stop=>stop.trim()):[],instructions:instructions.trim()||null,color:eventColor,
+             name:name.trim()||defaultEventName(type,college),origin:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)?origin.trim():null,destination:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)?destination.trim():null,transportType:type==="VANPOOL"?transportType:null,busStops:type==="BUSPOOL"?busStops.map(stop=>stop.trim()):[],instructions:instructions.trim()||null,color:eventColor,
             college,
             dorm: dorm.trim() || null,
             major: major.trim() || null,
@@ -91,7 +106,7 @@ export function EventDetailsDialog({ eventId: activeId, colleges, onClose, onCha
             status,
             maxParticipants: Number(maxParticipants),
             waitingListAllowed,maxWaitingList:waitingListAllowed&&maxWaitingList!==""?Number(maxWaitingList):null,
-            ...scheduleInput(dateTime,allDay,dueAt),
+             ...schedule,
             timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,
           }),
         })
@@ -164,16 +179,16 @@ export function EventDetailsDialog({ eventId: activeId, colleges, onClose, onCha
         {!past&&detail.isOwner&&detail.status==="DRAFT"&&<section className="rounded-lg border border-red-400 p-3">{confirmDelete?<><p className="text-sm">Permanently delete this private draft?</p><button type="button" disabled={busy} onClick={()=>void deleteDraft()} className="mr-3 mt-2 text-sm font-semibold text-red-700">Delete draft</button><button type="button" disabled={busy} onClick={()=>setConfirmDelete(false)} className="text-sm underline">Keep draft</button></>:<button type="button" onClick={()=>setConfirmDelete(true)} className="text-sm text-red-700">Delete draft</button>}</section>}
         <ShareToWhatsApp event={detail} isOwner={detail.isOwner}/>
         {!past&&detail.isOwner&&detail.status==="PUBLISHED"&&<section className="rounded-xl border border-red-400 p-4">
-          {!cancelling?<button type="button" disabled={busy} onClick={()=>{setCancelling(true);setEditing(false)}} className="text-sm font-semibold text-red-700 dark:text-red-400">Cancel event</button>:<form onSubmit={cancelEvent} className="space-y-3">
-            <label className="block text-sm font-medium">Cancellation reason *<textarea required maxLength={2000} rows={3} value={cancellationReason} onChange={e=>setCancellationReason(e.target.value)} className="mt-2 w-full rounded-lg border border-border bg-background p-2"/></label>
+           {!cancelling?<button type="button" disabled={busy} onClick={()=>{setCancelling(true);setEditing(false)}} className="text-sm font-semibold text-red-700 dark:text-red-400">Cancel event</button>:<form onSubmit={cancelEvent} onInvalid={setRequiredFieldMessage} onChange={clearFieldMessage} className="space-y-3">
+             <label className="block text-sm font-medium">Cancellation reason *<textarea required data-field-name="Cancellation reason" maxLength={2000} rows={3} value={cancellationReason} onChange={e=>setCancellationReason(e.target.value)} className="mt-2 w-full rounded-lg border border-border bg-background p-2"/></label>
             <p className="text-sm text-muted">This will close participation, notify accepted and waitlisted participants in the app, and queue cancellation emails including your reason. The event stays visible as cancelled and cannot be reopened.</p>
             <div className="flex flex-wrap gap-3"><button type="submit" disabled={busy||!cancellationReason.trim()} className="rounded-full bg-red-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{busy?"Cancelling…":"Confirm cancellation"}</button><button type="button" disabled={busy} onClick={()=>setCancelling(false)} className="text-sm underline">Keep event</button></div>
           </form>}
         </section>}
-        {!past&&detail.isOwner&&detail.status!=="CANCELLED"&&<div><button type="button" className="rounded-full border px-4 py-2 text-sm" onClick={()=>setEditing(v=>!v)}>{editing?"Cancel editing":"Edit event"}</button>{editing&&<form className="mt-4 grid gap-4 sm:grid-cols-2" onSubmit={updateEvent}>
-        <label className="text-sm">Event type *<select required className="mt-1 w-full rounded-lg border bg-background p-2" value={type} onChange={e=>{setType(e.target.value as EventType);setServices([])}}>{types.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></label>
-        <label className="text-sm">Name<input className="mt-1 w-full rounded-lg border bg-background p-2" required value={name} onChange={e=>setName(e.target.value)}/></label>
-        <label className="text-sm">College *<select required className="mt-1 w-full rounded-lg border bg-background p-2" value={college} onChange={e=>{setCollege(e.target.value);setDorm("");setMajor("")}}><option value="">Select college</option>{colleges.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
+         {!past&&detail.isOwner&&detail.status!=="CANCELLED"&&<div><button type="button" className="rounded-full border px-4 py-2 text-sm" onClick={()=>setEditing(v=>!v)}>{editing?"Cancel editing":"Edit event"}</button>{editing&&<form className="mt-4 grid gap-4 sm:grid-cols-2" onSubmit={updateEvent} onInvalid={setRequiredFieldMessage} onChange={clearFieldMessage}>
+         <label className="text-sm">Event type *<select required data-field-name="Event type" className="mt-1 w-full rounded-lg border bg-background p-2" value={type} onChange={e=>{setType(e.target.value as EventType);setServices([])}}>{types.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></label>
+         <label className="text-sm">Name (optional)<input className="mt-1 w-full rounded-lg border bg-background p-2" value={name} onChange={e=>setName(e.target.value)}/></label>
+         <label className="text-sm">College *<select required data-field-name="College" className="mt-1 w-full rounded-lg border bg-background p-2" value={college} onChange={e=>{setCollege(e.target.value);setDorm("");setMajor("")}}><option value="">Select college</option>{colleges.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
         <label className="text-sm">Major (optional)<select disabled={!college} value={major} onChange={e=>setMajor(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background p-2 disabled:opacity-50"><option value="">{college?"All majors":"Choose a college first"}</option>{major&&!majorOptions.includes(major)&&<option value={major}>{major} (previously saved)</option>}{majorOptions.map(m=><option key={m} value={m}>{m}</option>)}</select></label>
         {["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(type)&&<RidePoolFields origin={origin} destination={destination} onOriginChange={setOrigin} onDestinationChange={setDestination}/> }
         <TransportFields type={type} transportType={transportType} busStops={busStops} onTransportType={setTransportType} onBusStops={setBusStops}/>
@@ -182,12 +197,12 @@ export function EventDetailsDialog({ eventId: activeId, colleges, onClose, onCha
         <EventColorPicker value={eventColor} onChange={setEventColor}/>
         <div className="sm:col-span-2"><DormSelect key={college} college={college} value={dorm} onChange={setDorm} label="Dorm (optional)" inlineOther/></div>
         <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={allDay} onChange={e=>setAllDay(e.target.checked)}/> All day event</label>
-        {allDay&&<label className="text-sm">Event date *<input required type="date" min={new Date().toLocaleDateString("en-CA")} value={dateTime.slice(0,10)} onChange={e=>setDateTime(e.target.value+"T00:00")} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>}
+         {allDay&&<label className="text-sm">Event date *<input required data-field-name="Event date" type="date" min={new Date().toLocaleDateString("en-CA")} value={dateTime.slice(0,10)} onChange={e=>setDateTime(e.target.value+"T00:00")} className="mt-1 w-full rounded-lg border border-border bg-background p-2"/></label>}
         {!allDay&&<>
-        <label className="text-sm">Starts<input className="mt-1 w-full rounded-lg border bg-background p-2" type="datetime-local" required value={dateTime} onChange={e=>setDateTime(e.target.value)}/></label>
+         <label className="text-sm">Starts<input className="mt-1 w-full rounded-lg border bg-background p-2" type="datetime-local" required data-field-name="Starts" value={dateTime} onChange={e=>setDateTime(e.target.value)}/></label>
         </>}
         <label className="text-sm">Respond to event by (optional)<input className="mt-1 w-full rounded-lg border bg-background p-2" type="datetime-local" value={dueAt} onChange={e=>setDueAt(e.target.value)}/></label>
-        <label className="text-sm">{type==="COLLEGE_PICKUP"?"Max Passengers for Carpool":"Max participants"} *<input className="mt-1 w-full rounded-lg border bg-background p-2" type="number" min="1" required value={maxParticipants} onChange={e=>setMaxParticipants(e.target.value)}/></label>
+         <label className="text-sm">{type==="COLLEGE_PICKUP"?"Max Passengers for Carpool":"Max participants"} *<input className="mt-1 w-full rounded-lg border bg-background p-2" type="number" min="1" required data-field-name={type==="COLLEGE_PICKUP"?"Max passengers for carpool":"Max participants"} value={maxParticipants} onChange={e=>setMaxParticipants(e.target.value)}/></label>
         <label className="flex items-center gap-2 self-end rounded-lg border border-border p-2 text-sm"><input type="checkbox" checked={waitingListAllowed} onChange={e=>setWaitingListAllowed(e.target.checked)}/> Is Waiting List Allowed</label>
         {waitingListAllowed&&<label className="text-sm">Max Number in Waiting List (optional)<input type="text" inputMode="numeric" pattern="[0-9]*" maxLength={10} value={maxWaitingList} onChange={e=>{if(/^\d*$/.test(e.target.value))setMaxWaitingList(e.target.value)}} className="mt-1 w-full rounded-lg border bg-background p-2"/><span className="mt-1 block text-xs text-muted">Leave blank for no limit.</span></label>}<label className="text-sm">Visibility<select className="mt-1 w-full rounded-lg border bg-background p-2" value={status} onChange={e=>setStatus(e.target.value as "DRAFT"|"PUBLISHED")}><option value="DRAFT">Private draft</option><option value="PUBLISHED">Published</option></select></label><button disabled={busy} className="rounded-full bg-accent px-4 py-2 text-accent-foreground">{busy?"Saving...":"Save changes"}</button></form>}</div>}
       </div>}
