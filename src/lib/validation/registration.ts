@@ -4,9 +4,9 @@ import { collegeEmailDomains, matchesCollegeEmail } from "@/lib/college-email";
 import { getCollege, isRegistrationCollege } from "@/lib/colleges";
 
 /**
- * Phone numbers are stored in E.164-ish form: an optional leading `+1` for US/Canada
- * followed by 10 digits (area code + 7-digit number). Users can type spaces, dashes,
- * parentheses, etc. For US numbers, we accept the standard US format.
+ * Phone numbers are stored in E.164-ish form. Users can type spaces, dashes,
+ * parentheses, etc. US numbers may be entered in the common domestic format;
+ * international numbers must include their leading `+` country code.
  */
 export function normalizePhone(value: string): string {
   const trimmed = value.trim();
@@ -16,13 +16,13 @@ export function normalizePhone(value: string): string {
 }
 
 /**
- * Validates US phone numbers: 10 digits, or +1 followed by 10 digits.
- * Accepts common formats: 5551234567, (555) 123-4567, 555 123 4567, +15551234567, etc.
+ * Validates US numbers and reasonable international E.164-style numbers.
+ * Accepts common formats such as 5551234567, (555) 123-4567, +15551234567,
+ * and +44 20 7946 0958.
  */
 export function isValidPhone(value: string): boolean {
   const normalized = normalizePhone(value);
-  // US: 10 digits, or +1 followed by 10 digits
-  return /^(?:\+?1)?\d{10}$/.test(normalized);
+  return /^(?:\d{10}|\+1\d{10}|\+[2-9]\d{6,14})$/.test(normalized);
 }
 
 const NAME_MAX = 120;

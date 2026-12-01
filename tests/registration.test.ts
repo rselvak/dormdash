@@ -233,7 +233,7 @@ describe("signUpFormSchema", () => {
 
     expect(toFieldErrors(result.error)).toHaveProperty(
       "password",
-      "Password must be at least 8 characters.",
+      "Password must be at least 15 characters.",
     );
   });
 });
@@ -242,8 +242,8 @@ describe("parentAccountSchema", () => {
   it("accepts the parent step without student data", () => {
     const result = parentAccountSchema.safeParse({
       ...validRegistration.parent,
-      password: "a-good-password",
-      confirmPassword: "a-good-password",
+      password: "A-good-password1",
+      confirmPassword: "A-good-password1",
     });
 
     expect(result.success).toBe(true);
@@ -255,8 +255,8 @@ describe("parentAccountSchema", () => {
       parent2Name: "Jordan Morgan",
       parent2Email: "jordan@example.com",
       parent2Phone: "12",
-      password: "a-good-password",
-      confirmPassword: "a-good-password",
+      password: "A-good-password1",
+      confirmPassword: "A-good-password1",
     });
 
     expect(result.success).toBe(false);
