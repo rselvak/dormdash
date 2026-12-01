@@ -275,7 +275,7 @@ export const registrationSchema = z
   .superRefine((value, ctx) => {
     validateParent2(value.parent, ctx, ["parent"]);
     validateStudentEmails(value.students, ctx, ["students"]);
-    validateParentNotSameAsStudents(value.parent.email, value.students, ctx, ["parent", "students"]);
+   validateParentNotSameAsStudents(value.parent.email, value.students, ctx, ["students"]);
   });
 
 /** Full sign-up shape: registration plus Clerk account credentials. */
