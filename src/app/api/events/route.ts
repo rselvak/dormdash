@@ -13,6 +13,7 @@ import { eventColorSchema } from "@/lib/event-color";
 import { scheduleFields, validateSchedule } from "@/lib/event-schedule";
 
 import { tripServicesSchema, validateTripServices } from "@/lib/trip-services";
+import { defaultEventName } from "@/lib/event-ui";
 
 const eventTypes = ["COLLEGE_PICKUP","COLLEGE_DROP_OFF","CARPOOL","VANPOOL","BUSPOOL"] as const;
 const schema = z.object({
@@ -21,7 +22,7 @@ const schema = z.object({
   services:tripServicesSchema.default([]),
   color: eventColorSchema,
   instructions:z.string().trim().max(4000).nullable().optional(),
-  name: z.string().trim().min(1).max(160),
+   name: z.string().trim().max(160).optional().default(""),
   college: z.string().trim().min(1).max(200),
   dorm: z.string().trim().max(120).nullable().optional(),
   major: z.string().trim().max(120).nullable().optional(),
@@ -88,7 +89,7 @@ export async function POST(request: Request) {
   if(v.type==="BUSPOOL" && (!v.selectedStop || !v.busStops.includes(v.selectedStop)))return NextResponse.json({error:"Select your stop for this Buspool event."},{status:400});
   if(!parent.students.some(s=>collegeKey(s.college)===collegeKey(v.college))) return NextResponse.json({error:"Select a college registered to one of your students"},{status:403});
   const event=await prisma.event.create({data:{
-    parentId:parent.id,origin:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(v.type)?v.origin:null,destination:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(v.type)?v.destination:null,transportType:v.type==="VANPOOL"?v.transportType:null,busStops:v.type==="BUSPOOL"?v.busStops:[],name:v.name,color:v.color??null,instructions:v.instructions||null,college:v.college,collegeKey:collegeKey(v.college),dorm:v.dorm||null,major:v.major||null,startsAt:new Date(v.startsAt),dueAt:v.dueAt?new Date(v.dueAt):null,
+     parentId:parent.id,origin:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(v.type)?v.origin:null,destination:["CARPOOL","COLLEGE_DROP_OFF","VANPOOL"].includes(v.type)?v.destination:null,transportType:v.type==="VANPOOL"?v.transportType:null,busStops:v.type==="BUSPOOL"?v.busStops:[],name:v.name||defaultEventName(v.type,v.college),color:v.color??null,instructions:v.instructions||null,college:v.college,collegeKey:collegeKey(v.college),dorm:v.dorm||null,major:v.major||null,startsAt:new Date(v.startsAt),dueAt:v.dueAt?new Date(v.dueAt):null,
     allDay:v.allDay,endsAt:v.allDay&&v.endsAt?new Date(v.endsAt):null,timeZone:v.timeZone,type:v.type,services:v.services,status:v.status,paymentRequired:v.paymentRequired,
     totalCostCents:v.paymentRequired?(v.totalCostCents??null):null,
     individualCostCents:v.paymentRequired?(v.individualCostCents??null):null,
