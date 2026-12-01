@@ -33,10 +33,10 @@ export type RegistrationDraft = {
 
 export const YEAR_OPTIONS: ReadonlyArray<{ value: SchoolYear; label: string }> = [
   { value: "", label: "Not specified" },
-  { value: "1", label: "1st year" },
-  { value: "2", label: "2nd year" },
-  { value: "3", label: "3rd year" },
-  { value: "4", label: "4th year" },
+  { value: "1", label: "Freshman" },
+  { value: "2", label: "Sophomore" },
+  { value: "3", label: "Junior" },
+  { value: "4", label: "Senior" },
 ];
 
 export function emptyStudent(): StudentDraft {

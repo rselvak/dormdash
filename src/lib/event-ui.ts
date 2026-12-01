@@ -6,6 +6,14 @@ export const eventTypes: {value:EventType;label:string}[] = [
   {value:"CARPOOL",label:"Ride Pool"},{value:"VANPOOL",label:"Public Transport"},
   {value:"BUSPOOL",label:"Buspool"},
 ];
+export function defaultEventName(type: EventType, college: string) {
+  return `${eventTypes.find(eventType => eventType.value === type)?.label ?? type}-${college.trim()}`;
+}
+export function eventFormDateLabel(value: string) {
+  const [year, month, day] = value.split("-");
+  const monthName = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(month) - 1];
+  return `${day}-${monthName}-${year}`;
+}
 export const localDate=(d:Date)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 
 export function toLocalInput(value:string){const d=new Date(value);return localDate(d)+"T"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
