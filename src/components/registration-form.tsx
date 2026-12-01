@@ -171,9 +171,10 @@ export function RegistrationForm({
 
   function showErrors(errors: Record<string, string>) {
     setFieldErrors(errors);
+    const firstError = Object.values(errors)[0];
     setFormError(
       Object.keys(errors).length > 0
-        ? "Please fix the highlighted fields."
+        ? firstError || "Please fix the highlighted fields."
         : "Please check your details.",
     );
 
