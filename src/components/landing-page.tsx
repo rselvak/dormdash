@@ -1,78 +1,87 @@
 import Link from "next/link";
 
 const features = [
-  { title: "Trips to and from college", icon: "route", color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300", body: "Organize a Trip To College or Trip From College. Set the date, college, dorm, response deadline, and instructions so everyone knows the plan." },
-  { title: "Package delivery", icon: "package", color: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300", body: "Heading to campus? Offer to take packages for other students. On a Trip To College, parents can request package delivery, passenger transport, or both." },
-  { title: "Ride Pool", icon: "car", color: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300", body: "Make carpool plans with an origin, destination, and passenger limit. Find shared rides, or organize Public Transport and Buspool events with other parents." },
-  { title: "Waiting lists that move", icon: "waiting", color: "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300", body: "Let parents join a waiting list when an event is full. If an accepted participant withdraws, the earliest waiting participant moves into the available place." },
-  { title: "Search your college community", icon: "search", color: "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300", body: "Find published events for your students’ colleges. Narrow your search by event type, dates, dorm, or major, then open an event to view details and respond." },
-  { title: "Your plans in My Events", icon: "calendar", color: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300", body: "See Organizing, Accepted, Waiting list, and Past events in one place. Explore the colorful calendar and download events to your personal calendar." },
-  { title: "Share to WhatsApp", icon: "chat", color: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300", body: "Organizers can share published event details and a link to WhatsApp. Choose your chat or group, review the message, and tap Send." },
-  { title: "Keep everyone informed", icon: "bell", color: "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300", body: "Cancel an event with a reason and notify accepted and waitlisted participants in the app. Download the participant list to Excel when it’s time to coordinate." },
+  { title: "Trips to and from college", icon: "route", tone: "bg-[#fff2c2] text-[#8a5f00]", body: "Organize a trip, set the date and response deadline, and give everyone the details they need." },
+  { title: "Package delivery", icon: "package", tone: "bg-[#fff0b8] text-[#9a6a00]", body: "Heading to campus? Offer to take packages for other students along the way." },
+  { title: "Ride Pool", icon: "car", tone: "bg-[#d9f1e6] text-[#287254]", body: "Create carpools, vanpools, public transport, and buspool events with your community." },
+  { title: "Waiting lists that move", icon: "waiting", tone: "bg-[#e9e0ff] text-[#6d4db2]", body: "When a place opens, the earliest waiting participant gets the next opportunity." },
+  { title: "Find your college community", icon: "search", tone: "bg-[#d9eef6] text-[#28667a]", body: "Search events by college, date, dorm, major, or event type and find the right plan." },
+  { title: "My Events calendar", icon: "calendar", tone: "bg-[#ffe1a8] text-[#9c5b11]", body: "Keep organizing, accepted, waiting-list, and past events together in one view." },
+  { title: "Share to WhatsApp", icon: "chat", tone: "bg-[#d8f3df] text-[#28733d]", body: "Share published event details and an event link with a parent group in a few taps." },
+  { title: "Notifications and exports", icon: "bell", tone: "bg-[#ffdce5] text-[#a13e5d]", body: "Keep participants updated and download the participant list when it is time to coordinate." },
+  { title: "Student verification", icon: "mail", tone: "bg-[#dce5ff] text-[#4664a7]", body: "Optionally verify a student with their college email for an extra layer of confidence." },
 ] as const;
 
-type IconName = typeof features[number]["icon"] | "shield";
+type IconName = typeof features[number]["icon"] | "shield" | "spark";
+
 function FeatureIcon({ name, className = "size-6" }: { name: IconName; className?: string }) {
   const paths: Record<IconName, React.ReactNode> = {
-    route: <><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v8a4 4 0 0 0 8 0V9a4 4 0 0 1 4-4h2"/></>,
-    package: <><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Z"/><path d="m3 8 9 5 9-5M12 13v9M7.5 5.5l9 5"/></>,
-    car: <><path d="m5 7 2-4h10l2 4M4 7h16l2 6v6H2v-6l2-6ZM2 13h20M5 19v2M19 19v2M6 10h1M17 10h1"/></>,
-    waiting: <><path d="M4 5h9M4 10h6M4 15h4"/><circle cx="16" cy="15" r="6"/><path d="M16 12v3l2 1"/></>,
-    search: <><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></>,
-    calendar: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 11h18m-14 5 3 3 6-6"/></>,
-    chat: <><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5a9 9 0 1 1 16.5-4.5Z"/><path d="M8 9c1 4 3 6 7 7l2-2-3-2-1 1-2-2 1-1-2-3-2 2Z"/></>,
-    bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></>,
-    shield: <><path d="m12 3 8 3v6c0 5-8 10-8 10S4 17 4 12V6l8-3Z"/><path d="m8 12 3 3 5-6"/></>,
+    route: <><circle cx="6" cy="5" r="2" /><circle cx="18" cy="19" r="2" /><path d="M6 7v8a4 4 0 0 0 8 0V9a4 4 0 0 1 4-4h2" /></>,
+    package: <><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Z" /><path d="m3 8 9 5 9-5M12 13v9M7.5 5.5l9 5" /></>,
+    car: <><path d="m5 7 2-4h10l2 4M4 7h16l2 6v6H2v-6l2-6ZM2 13h20M5 19v2M19 19v2M6 10h1M17 10h1" /></>,
+    waiting: <><path d="M4 5h9M4 10h6M4 15h4" /><circle cx="16" cy="15" r="6" /><path d="M16 12v3l2 1" /></>,
+    search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></>,
+    calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 11h18m-14 5 3 3 6-6" /></>,
+    chat: <><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5a9 9 0 1 1 16.5-4.5Z" /><path d="M8 9c1 4 3 6 7 7l2-2-3-2-1 1-2-2 1-1-2-3-2 2Z" /></>,
+    bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></>,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+    shield: <><path d="m12 3 8 3v6c0 5-8 10-8 10S4 17 4 12V6l8-3Z" /><path d="m8 12 3 3 5-6" /></>,
+    spark: <><path d="m12 3 1.4 5.6L19 10l-5.6 1.4L12 17l-1.4-5.6L5 10l5.6-1.4L12 3Z" /><path d="m19 16 .5 2.5L22 19l-2.5.5L19 22l-.5-2.5L16 19l2.5-.5L19 16Z" /></>,
   };
   return <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
+const faqs = [
+  ["Who is DormDash for?", "DormDash is for parents and families coordinating trips, rides, packages, and campus plans for their college students."],
+  ["Can I create my own event?", "Yes. Create an event, choose the college and trip details, set capacity, and decide whether others can join a waiting list."],
+  ["What happens when an event is full?", "If the organizer enables a waiting list, families can join it. When someone withdraws, the next eligible participant is offered the available place."],
+  ["Is my information private?", "Private drafts stay with their organizer. Published events are discoverable by the relevant college community, while account access is protected by secure sign-in."],
+];
+
 export function LandingPage() {
-  return <div className="mx-auto w-full max-w-5xl px-4">
-    <section className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr]" aria-labelledby="welcome-heading">
-      <div>
-        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-300"><span className="size-2 rounded-full bg-emerald-500" aria-hidden="true"/>For parents. For students. For the journey.</p>
-        <h1 id="welcome-heading" className="text-4xl font-semibold leading-tight tracking-tight text-balance sm:text-5xl">College plans.<br/><span className="text-accent">A community to share them.</span></h1>
-        <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg">DormDash helps parents coordinate campus trips, share rides, and send packages to their students. Find the right event, reserve a place, and keep your plans together.</p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <Link href="/sign-up" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90">Join DormDash</Link>
-          <Link href="/sign-in" className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-border bg-card px-6 py-3 text-sm font-semibold transition-colors hover:border-accent">Sign in</Link>
+  return <div className="overflow-hidden">
+    <section className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pb-24" aria-labelledby="welcome-heading">
+      <div className="pointer-events-none absolute -left-32 top-12 size-72 rounded-full bg-[#ffd166]/25 blur-3xl" aria-hidden="true" />
+      <div className="relative">
+        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#f0d27c] bg-[#fff8df] px-3.5 py-2 text-xs font-bold uppercase tracking-wide text-[#8a5f00]"><span className="size-2 rounded-full bg-[#fbbf24]" aria-hidden="true" /> Made for college families</p>
+        <h1 id="welcome-heading" className="max-w-xl text-5xl font-semibold leading-[1.04] tracking-tight text-balance sm:text-6xl lg:text-7xl">Make every college trip <span className="text-accent">a little easier.</span></h1>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-muted sm:text-xl">Plan rides, share packages, and stay connected to the parents and students heading to the same college.</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/sign-up" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow-lg shadow-[#8a5f00]/20 transition-transform hover:-translate-y-0.5">Join DormDash <span className="ml-2" aria-hidden="true">→</span></Link>
+          <Link href="#features" className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-border bg-card px-6 py-3 text-sm font-bold transition-colors hover:border-accent">See what you can do</Link>
         </div>
-        <p className="mt-4 text-xs leading-5 text-muted">Create an account, add your student, and connect through their college.</p>
+        <p className="mt-5 text-sm text-muted">Create your profile, add your student, and find your college community.</p>
       </div>
-      <div className="relative rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-100 via-violet-50 to-emerald-50 p-5 dark:border-indigo-900 dark:from-indigo-950/70 dark:via-violet-950/30 dark:to-emerald-950/30 sm:p-7" aria-label="Illustration of planning a college trip">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted">A little planning. A lot of connection.</p>
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-lg shadow-indigo-900/5">
-          <div className="flex items-start justify-between gap-3"><span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"><FeatureIcon name="route"/></span><span className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">Example trip</span></div>
-          <h2 className="mt-4 text-xl font-semibold">Heading to campus?</h2>
-          <p className="mt-1 text-sm text-muted">Bring a passenger. Take a package. Help a family.</p>
-          <div className="my-5 flex items-center justify-between gap-2 rounded-xl border border-dashed border-indigo-300 bg-accent/5 p-3 text-sm dark:border-indigo-800"><span>Home</span><span className="text-accent" aria-hidden="true">→</span><span>College</span></div>
-          <div className="flex flex-wrap gap-2"><span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-800 dark:bg-sky-950 dark:text-sky-300">Passenger transport</span><span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-300">Package delivery</span></div>
+      <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-label="Example DormDash trip">
+        <div className="absolute -right-4 -top-5 size-24 rounded-full bg-[#bfe8d4] blur-sm" aria-hidden="true" />
+        <div className="relative rounded-[2rem] border border-[#f0d27c] bg-gradient-to-br from-[#fff2c2] via-[#fff1c9] to-[#dff3e8] p-5 shadow-2xl shadow-[#8a5f00]/10 sm:p-7">
+          <div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[.18em] text-[#876e62]">Next up</span><span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-[#287254]">3 places open</span></div>
+          <div className="rounded-3xl border border-white/80 bg-white p-5 shadow-xl shadow-[#8b5e4b]/10 sm:p-6">
+            <div className="flex items-start justify-between gap-3"><span className="grid size-12 place-items-center rounded-2xl bg-[#fff2c2] text-[#8a5f00]"><FeatureIcon name="route" /></span><span className="rounded-full bg-[#fff0b8] px-3 py-1 text-xs font-bold text-[#8a6200]">This Saturday</span></div>
+            <h2 className="mt-5 text-2xl font-semibold">Heading to campus?</h2>
+            <p className="mt-1 text-sm text-muted">Bring a passenger. Take a package. Help a family.</p>
+            <div className="my-6 flex items-center justify-between gap-2 rounded-2xl border border-dashed border-[#e4bf55] bg-[#fffaf3] p-4 text-sm font-semibold"><span>Home</span><span className="text-accent" aria-hidden="true">→</span><span>UC campus</span></div>
+            <div className="flex flex-wrap gap-2"><span className="rounded-full bg-[#d9f1e6] px-3 py-1.5 text-xs font-semibold text-[#287254]">Passenger transport</span><span className="rounded-full bg-[#fff0b8] px-3 py-1.5 text-xs font-semibold text-[#896000]">Package delivery</span></div>
+          </div>
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/80 bg-white/75 p-4"><span className="grid size-10 place-items-center rounded-xl bg-[#d9f1e6] text-[#287254]"><FeatureIcon name="waiting" /></span><div><p className="text-sm font-bold">Full event? Stay in line.</p><p className="mt-1 text-xs leading-5 text-muted">Waiting lists keep the next family in the loop.</p></div></div>
         </div>
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-card p-4 dark:border-emerald-900"><span className="text-emerald-700 dark:text-emerald-400"><FeatureIcon name="waiting"/></span><div><p className="text-sm font-semibold">Full event? Stay in line.</p><p className="mt-1 text-xs leading-5 text-muted">An optional waiting list helps the next parent get a place when one opens.</p></div></div>
       </div>
     </section>
 
-    <section aria-labelledby="features-heading" className="pb-14">
-      <div className="mb-6 max-w-2xl"><p className="text-xs font-semibold uppercase tracking-widest text-accent">Made for college families</p><h2 id="features-heading" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">From the first plan to the campus drop-off.</h2><p className="mt-3 text-sm leading-6 text-muted">The tools to organize, discover, and manage the events that bring your college community together.</p></div>
-      <div className="grid gap-4 sm:grid-cols-2">{features.map(feature=><article key={feature.title} className="rounded-2xl border-2 border-border bg-card p-5 sm:p-6"><span className={`mb-4 flex size-11 items-center justify-center rounded-xl ${feature.color}`}><FeatureIcon name={feature.icon}/></span><h3 className="text-lg font-semibold">{feature.title}</h3><p className="mt-2 text-sm leading-6 text-muted">{feature.body}</p></article>)}</div>
+    <section id="features" aria-labelledby="features-heading" className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:pb-28">
+      <div className="mb-9 max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.18em] text-accent">One place for the whole plan</p><h2 id="features-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Everything your college community needs.</h2><p className="mt-4 text-base leading-7 text-muted">From the first ride request to the final drop-off, DormDash keeps the details easy to find and simple to share.</p></div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(feature => <article key={feature.title} className="rounded-3xl border border-border bg-card p-5 shadow-sm transition-transform hover:-translate-y-1 hover:shadow-lg sm:p-6"><span className={`mb-5 flex size-12 items-center justify-center rounded-2xl ${feature.tone}`}><FeatureIcon name={feature.icon} /></span><h3 className="text-lg font-semibold">{feature.title}</h3><p className="mt-2 text-sm leading-6 text-muted">{feature.body}</p></article>)}</div>
     </section>
 
-    <section aria-labelledby="how-it-works-heading" className="mb-14 rounded-3xl border border-border bg-card p-6 sm:p-8">
-      <h2 id="how-it-works-heading" className="text-2xl font-semibold">Your next campus connection starts here.</h2>
-      <ol className="mt-6 grid gap-6 sm:grid-cols-3">{[
-        ["Add your student", "Choose their college, major, and residence so you can find the community that matters to your family."],
-        ["Find or create an event", "Search for a ride or campus trip, or organize your own and choose the services you can offer."],
-        ["Keep your plans together", "Select your student when responding. Track your commitments in My Events and share event details with your group."],
-      ].map(([title,body],index)=><li key={title}><span className="mb-3 flex size-8 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent" aria-hidden="true">{index+1}</span><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{body}</p></li>)}</ol>
+    <section id="how-it-works" aria-labelledby="how-it-works-heading" className="mx-auto mb-20 grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16 lg:pb-8">
+      <div className="rounded-[2rem] bg-[#272321] p-7 text-[#fffaf3] sm:p-10"><span className="grid size-12 place-items-center rounded-2xl bg-[#fbbf24]"><FeatureIcon name="spark" /></span><h2 className="mt-7 text-3xl font-semibold">A shared plan makes the journey better.</h2><p className="mt-4 leading-7 text-[#d8c9bd]">No more searching through scattered messages. Put the trip, people, deadlines, and updates in one place.</p><Link href="/sign-up" className="mt-7 inline-flex font-bold text-[#ffd166] hover:text-white">Start planning <span className="ml-2" aria-hidden="true">→</span></Link></div>
+      <div><p className="text-xs font-bold uppercase tracking-[.18em] text-accent">How it works</p><h2 id="how-it-works-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Three simple steps to stay in sync.</h2><ol className="mt-8 grid gap-7 sm:grid-cols-3">{[["01", "Add your student", "Choose their college, major, and residence so you can find the right community."], ["02", "Find or create a plan", "Join a ride or campus trip, or organize your own with the details everyone needs."], ["03", "Keep it together", "Track responses, waiting lists, notifications, and calendar details in My Events."]].map(([number, title, body]) => <li key={number}><span className="text-4xl font-semibold text-[#8fcfc3]">{number}</span><h3 className="mt-3 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{body}</p></li>)}</ol></div>
     </section>
 
-    <section aria-labelledby="security-heading" className="mb-14 rounded-3xl border-2 border-emerald-300 bg-emerald-50/60 p-6 dark:border-emerald-800 dark:bg-emerald-950/20 sm:p-8">
-      <div className="flex items-center gap-3"><span className="text-emerald-700 dark:text-emerald-400"><FeatureIcon name="shield" className="size-8"/></span><h2 id="security-heading" className="text-2xl font-semibold">Your community, with thoughtful access.</h2></div>
-      <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Sign in to take part. DormDash checks who can view and manage events, and keeps your private drafts private.</p>
-      <ul className="mt-5 grid gap-3 text-sm sm:grid-cols-2">{["Secure account sign-in and session management", "Published event discovery for your students’ colleges", "Organizer controls for editing and cancellation", "Private drafts visible only to their creator"].map(item=><li key={item} className="flex items-start gap-2"><span className="font-bold text-emerald-700 dark:text-emerald-400" aria-hidden="true">✓</span>{item}</li>)}</ul>
-    </section>
+    <section id="safety" aria-labelledby="safety-heading" className="mx-auto mb-20 w-full max-w-6xl px-4 sm:px-6"><div className="rounded-[2rem] border border-[#bfe8d4] bg-[#edf9f1] p-7 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10"><div className="max-w-2xl"><div className="flex items-center gap-3 text-[#287254]"><FeatureIcon name="shield" className="size-8" /><p className="text-xs font-bold uppercase tracking-[.18em]">Built with care</p></div><h2 id="safety-heading" className="mt-4 text-3xl font-semibold tracking-tight">Your community, with thoughtful access.</h2><p className="mt-3 text-sm leading-7 text-muted">Secure sign-in, private drafts, organizer controls, and optional student email verification help families coordinate with confidence.</p></div><ul className="mt-7 grid shrink-0 gap-3 text-sm sm:grid-cols-2 lg:mt-0">{["Secure account sign-in", "Private organizer drafts", "College-specific discovery", "Optional email verification"].map(item => <li key={item} className="flex items-center gap-2 font-medium"><span className="grid size-6 place-items-center rounded-full bg-[#bfe8d4] text-xs font-bold text-[#287254]" aria-hidden="true">✓</span>{item}</li>)}</ul></div></section>
 
-    <section className="mb-12 rounded-3xl bg-indigo-700 px-6 py-9 text-center text-white sm:px-10"><h2 className="text-2xl font-semibold sm:text-3xl">Make the next trip a shared one.</h2><p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-indigo-100">A ride, a package, a plan to meet your student. Bring your college community along with DormDash.</p><Link href="/sign-up" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-800 hover:bg-indigo-50">Create your account</Link></section>
+    <section id="faq" aria-labelledby="faq-heading" className="mx-auto mb-20 w-full max-w-3xl px-4 sm:px-6"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-accent">Questions, answered</p><h2 id="faq-heading" className="mt-3 text-3xl font-semibold tracking-tight">Good to know before you join.</h2></div><div className="mt-8 divide-y divide-border rounded-3xl border border-border bg-card px-5 sm:px-8">{faqs.map(([question, answer]) => <details key={question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">{question}<span className="text-xl text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{answer}</p></details>)}</div></section>
+
+    <section className="mx-auto mb-16 w-full max-w-6xl px-4 sm:px-6"><div className="rounded-[2rem] bg-accent px-6 py-10 text-center text-[#272321] shadow-xl shadow-[#8a5f00]/20 sm:px-10 sm:py-14"><h2 className="text-3xl font-semibold sm:text-4xl">Make the next trip a shared one.</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#5f4c1a]">A ride, a package, a plan to meet your student. Bring your college community along with DormDash.</p><Link href="/sign-up" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-[#272321] px-6 py-3 text-sm font-bold text-[#fffaf3] transition-colors hover:bg-[#433b36]">Create your account</Link></div></section>
   </div>;
 }
