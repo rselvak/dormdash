@@ -4,7 +4,7 @@ import { useId } from "react";
 import { eventColorStyle } from "@/lib/event-color";
 
 const palette = [
-  ["Blue", "#2563eb"], ["Emerald", "#059669"], ["Violet", "#7c3aed"],
+  ["Burgundy", "#8c1515"], ["Charcoal", "#262626"], ["Warm red", "#b83b3b"],
   ["Orange", "#ea580c"], ["Cyan", "#0891b2"], ["Amber", "#d97706"], ["Pink", "#db2777"],
 ] as const;
 

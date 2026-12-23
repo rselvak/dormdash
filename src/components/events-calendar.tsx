@@ -155,7 +155,7 @@ export function EventsCalendar() {
   }
   return <section className="mt-8 rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/60 via-card to-sky-50/60 p-4 dark:border-indigo-800 dark:from-indigo-950/30 dark:to-sky-950/20 sm:p-6" aria-label="Shared events calendar">
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div><h2 className="text-xl font-semibold">DormDash Calendar</h2><p className="text-sm text-muted">Published events are shared. Your drafts are private.</p></div>
+      <div><h2 className="text-xl font-semibold">CampusDash Calendar</h2><p className="text-sm text-muted">Published events are shared. Your drafts are private.</p></div>
       <button type="button" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground" onClick={()=>openForDate(localDate(month))}>+ Create Event</button>
     </div>
     <div className="mb-4 flex flex-wrap items-center gap-2 sm:gap-3">

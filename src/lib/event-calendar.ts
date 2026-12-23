@@ -41,7 +41,7 @@ export function eventCalendarFile(event: CalendarDownloadEvent, eventUrl: string
     event.services.length ? `Services offered: ${serviceSummary(event.services)}` : null,
     event.dueAt ? `Respond to event by: ${event.dueAt.toLocaleString("en-US", { timeZone: event.timeZone })} (${event.timeZone})` : null,
     `Event details: ${eventUrl}`,
-    "This is a saved copy. Check DormDash for event changes.",
+    "This is a saved copy. Check CampusDash for event changes.",
   ].filter(Boolean).join("\n\n");
   const timing = event.allDay ? (() => {
     const start = date(event.startsAt, event.timeZone);
@@ -55,7 +55,7 @@ export function eventCalendarFile(event: CalendarDownloadEvent, eventUrl: string
     return [`DTSTART;VALUE=DATE:${start}`, `DTEND;VALUE=DATE:${end}`];
   })() : [`DTSTART:${timestamp(event.startsAt)}`, ...(event.endsAt && event.endsAt > event.startsAt ? [`DTEND:${timestamp(event.endsAt)}`] : [])];
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DormDash//Event Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CampusDash//Event Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT", `UID:${text(event.id)}@dormdash`, `DTSTAMP:${timestamp(now)}`, `LAST-MODIFIED:${timestamp(event.updatedAt)}`,
     ...timing, `SUMMARY:${text(event.name)}`, `DESCRIPTION:${text(notes)}`,
     `LOCATION:${text([event.college,event.dorm].filter(Boolean).join(" - "))}`,

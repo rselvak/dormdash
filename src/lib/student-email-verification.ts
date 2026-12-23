@@ -32,10 +32,10 @@ export async function sendStudentVerification(studentId: string, parentId: strin
   const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
   try {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000), body: JSON.stringify({
-      sender: { email: sender, name: process.env.BREVO_SENDER_NAME || "DormDash" },
-      to: [{ email: student.email }], subject: "Verify your college email for DormDash",
-      htmlContent: `<p>A parent requested email verification for a student at ${escape(student.college)} on DormDash.</p><p><a href="${escape(link.toString())}">Review and verify college email</a></p><p>This link expires in 24 hours. If you did not expect this request, ignore it.</p>`,
-      textContent: `A parent requested college email verification for ${student.college} on DormDash. Review and confirm: ${link.toString()}\nThis link expires in 24 hours. Ignore it if you did not expect this request.`,
+      sender: { email: sender, name: process.env.BREVO_SENDER_NAME || "CampusDash" },
+      to: [{ email: student.email }], subject: "Verify your college email for CampusDash",
+      htmlContent: `<p>A parent requested email verification for a student at ${escape(student.college)} on CampusDash.</p><p><a href="${escape(link.toString())}">Review and verify college email</a></p><p>This link expires in 24 hours. If you did not expect this request, ignore it.</p>`,
+      textContent: `A parent requested college email verification for ${student.college} on CampusDash. Review and confirm: ${link.toString()}\nThis link expires in 24 hours. Ignore it if you did not expect this request.`,
     }) });
     if (!response.ok) throw new Error("Email provider rejected request");
     return { ok: true, message: "Verification email sent. The student must open the link and confirm." };

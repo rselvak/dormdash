@@ -1,26 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fffaf3;
-  --foreground: #272321;
+  --background: #faf9f6;
+  --foreground: #262626;
   --card: #ffffff;
-  --muted: #756d67;
-  --border: #eadfd4;
-  --accent: #fbbf24;
-  --accent-foreground: #272321;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #211b18;
-    --foreground: #fffaf3;
-    --card: #2d2521;
-    --muted: #c7b9ae;
-    --border: #4a3d35;
-    --accent: #fcd34d;
-    --accent-foreground: #272321;
-    --accent-foreground: #211b18;
-  }
+  --muted: #6b6b6b;
+  --border: #dedbd5;
+  --accent: #8c1515;
+  --accent-foreground: #faf9f6;
 }
 
 @theme inline {
@@ -31,8 +18,8 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-bricolage);
 }
 
 html {
@@ -47,9 +34,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 800;
+}
+
 ::selection {
-  background: #ffd166;
-  color: #272321;
+  background: #8c1515;
+  color: #faf9f6;
 }
 
 /* Respect iPhone notches and Android gesture bars. */
