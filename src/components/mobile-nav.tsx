@@ -58,7 +58,7 @@ export function MobileNav() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
-                   active ? "my-1 rounded-xl bg-accent text-accent-foreground" : "text-muted hover:text-foreground",
+                   active ? "my-1 rounded-xl bg-accent text-accent-foreground" : "text-muted hover:bg-accent/10 hover:text-accent",
                 )}
               >
                 <svg
