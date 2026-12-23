@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">CampusDash</title>
+  <desc id="desc">CampusDash shield mark with a graduation cap and shuttle bus.</desc>
+  <path fill="#FAF9F6" stroke="#262626" stroke-width="16" stroke-linejoin="round" d="M64 130 256 64l192 66v172c0 106-75 179-192 230C139 481 64 408 64 302Z"/>
+  <path fill="#8C1515" stroke="#262626" stroke-width="12" stroke-linejoin="round" d="m256 26 164 61-164 61L92 87Z"/>
+  <path fill="#8C1515" stroke="#262626" stroke-width="9" d="M185 128h142v43c0 26-32 50-71 63-39-13-71-37-71-63Z"/>
+  <path fill="none" stroke="#262626" stroke-width="8" stroke-linecap="round" d="M128 88v76"/>
+  <circle cx="128" cy="180" r="10" fill="#8C1515" stroke="#262626" stroke-width="6"/>
+  <path fill="none" stroke="#8C1515" stroke-width="22" stroke-linecap="round" d="M105 355c81-54 152-58 218-20 41 24 72 23 98 3"/>
+  <path fill="none" stroke="#FAF9F6" stroke-width="6" stroke-dasharray="16 14" d="M105 355c81-54 152-58 218-20 41 24 72 23 98 3"/>
+  <g transform="translate(151 251)">
+    <path fill="#FAF9F6" stroke="#262626" stroke-width="8" d="M8 55c0-24 19-43 43-43h134c31 0 56 25 56 56v54H8Z"/>
+    <path fill="#8C1515" stroke="#262626" stroke-width="6" d="M8 90h233v27H8Z"/>
+    <path fill="#262626" stroke="none" d="M49 29h28v24H49Zm38 0h28v24H87Zm38 0h28v24h-28Zm38 0h28v24h-28Z"/>
+    <circle cx="52" cy="120" r="20" fill="#262626"/>
+    <circle cx="52" cy="120" r="8" fill="#FAF9F6"/>
+    <circle cx="193" cy="120" r="20" fill="#262626"/>
+    <circle cx="193" cy="120" r="8" fill="#FAF9F6"/>
+  </g>
+</svg>
