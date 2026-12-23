@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 820" role="img" aria-labelledby="title desc">
+  <title id="title">CampusDash</title>
+  <desc id="desc">A burgundy university shield with a graduation cap, campus, shuttle bus, and route line.</desc>
+
+  <g stroke="#262626" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Shield and cap -->
+    <path fill="#FAF9F6" stroke-width="16" d="M92 190 360 102l268 88v238c0 150-105 255-268 326C197 683 92 578 92 428Z"/>
+    <path fill="#8C1515" stroke-width="14" d="m360 34 212 82-212 82-212-82Z"/>
+    <path fill="#8C1515" stroke-width="12" d="M268 158h184v54c0 35-42 66-92 82-50-16-92-47-92-82Z"/>
+    <path fill="none" stroke-width="10" d="M186 112v100"/>
+    <circle cx="186" cy="220" r="13" fill="#8C1515" stroke-width="8"/>
+    <path fill="#262626" stroke-width="9" d="M360 116 505 72"/>
+    <circle cx="505" cy="72" r="11" fill="#262626" stroke="none"/>
+
+    <!-- Campus skyline -->
+    <path fill="#F3DDDD" stroke="#C98D8D" stroke-width="7" d="M155 326h410v116H155Z"/>
+    <path fill="#FAF9F6" stroke="#C98D8D" stroke-width="7" d="m184 326 176-72 176 72Z"/>
+    <path fill="#FAF9F6" stroke="#C98D8D" stroke-width="7" d="M214 326v116m292-116v116M270 326v116m180-116v116"/>
+    <path fill="#FAF9F6" stroke="#C98D8D" stroke-width="7" d="M326 442v-67c0-23 15-40 34-40s34 17 34 40v67"/>
+    <path fill="#8C1515" stroke="#262626" stroke-width="7" d="M532 276h34v166h-34Z"/>
+    <path fill="#F3DDDD" stroke="#C98D8D" stroke-width="7" d="m520 276 29-42 29 42Z"/>
+    <circle cx="549" cy="322" r="13" fill="#FAF9F6" stroke="#C98D8D" stroke-width="5"/>
+    <path fill="none" stroke="#C98D8D" stroke-width="4" d="M549 322v-9m0 9 8 4"/>
+
+    <!-- Route -->
+    <path fill="none" stroke="#8C1515" stroke-width="28" d="M140 560c104-72 202-78 292-23 61 37 111 35 151 2"/>
+    <path fill="none" stroke="#FAF9F6" stroke-width="8" stroke-dasharray="22 20" d="M140 560c104-72 202-78 292-23 61 37 111 35 151 2"/>
+    <path fill="none" stroke="#262626" stroke-width="8" d="m155 640 78-31m-78 31 32-76m378 39-47 39m47-39-5-68"/>
+
+    <!-- Shuttle bus -->
+    <g transform="translate(190 392)">
+      <path fill="#FAF9F6" stroke-width="10" d="M10 72c0-31 25-56 56-56h221c42 0 75 33 75 75v86H10Z"/>
+      <path fill="#8C1515" stroke-width="8" d="M10 122h352v39H10Z"/>
+      <path fill="#FAF9F6" stroke-width="8" d="M64 35h216c25 0 43 17 49 42H64Z"/>
+      <path fill="#262626" stroke-width="7" d="M82 48h37v27H82Zm51 0h37v27h-37Zm51 0h37v27h-37Zm51 0h37v27h-37Z"/>
+      <path fill="#8C1515" stroke-width="8" d="M281 94h54v57h-54Z"/>
+      <path fill="#262626" stroke-width="8" d="M20 151h40v33H20Zm302 0h40v33h-40Z"/>
+      <circle cx="82" cy="184" r="29" fill="#262626" stroke-width="8"/>
+      <circle cx="82" cy="184" r="12" fill="#FAF9F6" stroke="none"/>
+      <circle cx="294" cy="184" r="29" fill="#262626" stroke-width="8"/>
+      <circle cx="294" cy="184" r="12" fill="#FAF9F6" stroke="none"/>
+      <path fill="#8C1515" stroke-width="7" d="M315 21h23c15 0 26 11 26 26v20h-49Z"/>
+      <circle cx="300" cy="42" r="6" fill="#FAF9F6" stroke="none"/>
+      <circle cx="321" cy="42" r="6" fill="#FAF9F6" stroke="none"/>
+    </g>
+  </g>
+
+  <text x="360" y="785" text-anchor="middle" fill="#8C1515" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="3">CampusDash</text>
+</svg>
