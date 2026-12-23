@@ -19,7 +19,7 @@ export function SiteHeader() {
             aria-hidden
             className="grid size-7 place-items-center rounded-lg bg-accent text-sm font-bold text-accent-foreground"
           >
-            D
+            C
           </span>
           <span className="text-base tracking-tight">{siteConfig.name}</span>
         </Link>

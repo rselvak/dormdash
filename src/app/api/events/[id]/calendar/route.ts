@@ -21,7 +21,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     const safeName = event.name.replace(/[\\/:*?"<>|\x00-\x1f]/g, "_").trim().slice(0,100) || "Event";
     return new NextResponse(eventCalendarFile(event, eventUrl.toString()), { headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": `attachment; filename="dormdash-event.ics"; filename*=UTF-8''${encodeURIComponent(safeName + ".ics").replace(/'/g,"%27")}`,
+      "Content-Disposition": `attachment; filename="campusdash-event.ics"; filename*=UTF-8''${encodeURIComponent(safeName + ".ics").replace(/'/g,"%27")}`,
       "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
     } });
   } catch (error) {

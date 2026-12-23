@@ -59,7 +59,7 @@ export async function dispatchEventEmails(eventId?: string, limit = 5) {
         return { event, expiresAt };
       }) : { event: job.event, expiresAt: null };
       if (!prepared) { await finish("CANCELLED"); return; }
-      const response = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(8000), body: JSON.stringify({ sender: { email: sender, name: process.env.BREVO_SENDER_NAME || "DormDash" }, to: [{ email: job.parent.email }], headers: { idempotencyKey: job.id }, ...eventEmailContent(job.kind, prepared.event, base, job.offerVersion, job.participantId, prepared.expiresAt) }) });
+      const response = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(8000), body: JSON.stringify({ sender: { email: sender, name: process.env.BREVO_SENDER_NAME || "CampusDash" }, to: [{ email: job.parent.email }], headers: { idempotencyKey: job.id }, ...eventEmailContent(job.kind, prepared.event, base, job.offerVersion, job.participantId, prepared.expiresAt) }) });
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
         // Brevo confirms an earlier identical request with this response.
