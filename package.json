@@ -55,7 +55,8 @@
     "@prisma/config": {
       "effect": "3.22.1"
     },
-    "unzipper": "0.12.5"
+    "unzipper": "0.12.5",
+    "mysql2": "3.27.0"
   },
   "allowScripts": {
     "prisma@7.10.1": true,
