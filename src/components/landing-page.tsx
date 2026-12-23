@@ -45,7 +45,7 @@ export function LandingPage() {
       <div className="pointer-events-none absolute -left-32 top-12 size-72 rounded-full bg-[#8c1515]/15 blur-3xl" aria-hidden="true" />
       <div className="relative">
         <Image
-          src="/branding/campusdash-logo.svg"
+          src="/branding/campusdash-logo.png"
           alt="CampusDash"
           width={180}
           height={205}
