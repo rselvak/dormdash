@@ -45,6 +45,7 @@ type RegistrationFormProps = {
   mode: Mode;
   /** Verified Clerk email, used as the locked parent email when onboarding. */
   accountEmail?: string;
+  requireStudentEmailVerification?: boolean;
 };
 
 function clerkMessage(error: unknown, fallback: string) {
@@ -81,12 +82,20 @@ function prefixParentStepErrors(errors: Record<string, string>) {
 export function RegistrationForm({
   mode,
   accountEmail = "",
+  requireStudentEmailVerification = false,
 }: RegistrationFormProps) {
   const { signUp } = useSignUp();
 
-  const [draft, setDraft] = useState<RegistrationDraft>(() =>
-    newRegistrationDraft(accountEmail),
-  );
+  const [draft, setDraft] = useState<RegistrationDraft>(() => {
+    const initial = newRegistrationDraft(accountEmail);
+    if (requireStudentEmailVerification) {
+      initial.students = initial.students.map((student) => ({
+        ...student,
+        verifyCollegeEmail: true,
+      }));
+    }
+    return initial;
+  });
   const [tab, setTab] = useState<Tab>("parent");
   const [stage, setStage] = useState<Stage>("form");
   const [busy, setBusy] = useState(false);
@@ -143,7 +152,16 @@ export function RegistrationForm({
     setDraft((current) =>
       current.students.length >= 10
         ? current
-        : { ...current, students: [...current.students, emptyStudent()] },
+        : {
+            ...current,
+            students: [
+              ...current.students,
+              {
+                ...emptyStudent(),
+                verifyCollegeEmail: requireStudentEmailVerification,
+              },
+            ],
+          },
     );
     setFieldErrors({});
   }
@@ -761,7 +779,8 @@ export function RegistrationForm({
                 index={index}
                 value={student}
                 errorPrefix={`students.${index}`}
-                errors={fieldErrors}
+                 errors={fieldErrors}
+                 requireCollegeEmailVerification={requireStudentEmailVerification}
                 onChange={(patch) => updateStudent(index, patch)}
                 onRemove={
                   draft.students.length > 1

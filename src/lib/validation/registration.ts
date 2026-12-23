@@ -27,6 +27,8 @@ export function isValidPhone(value: string): boolean {
 
 const NAME_MAX = 120;
 const COLLEGE_MAX = 160;
+export const studentEmailVerificationRequired =
+  process.env.VERCEL_ENV === "production";
 
 function requiredText(label: string, max = NAME_MAX) {
   return z
@@ -187,6 +189,14 @@ export const studentSchema = z
   })
   .superRefine((value, ctx) => {
     const college = getCollege(value.college);
+    if (studentEmailVerificationRequired && !value.verifyCollegeEmail) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["verifyCollegeEmail"],
+        message: "College email verification is required in production.",
+      });
+    }
+
     if (value.verifyCollegeEmail && !matchesCollegeEmail(value.email, value.college)) {
       const domains = collegeEmailDomains(value.college);
       ctx.addIssue({ code: "custom", path: ["email"], message: domains.length ? `Use your college email (${domains.map(domain => "@" + domain).join(", ")}) to verify this student.` : "College email verification is not available for this college yet. Turn verification off to continue." });
