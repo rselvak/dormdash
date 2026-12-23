@@ -6,8 +6,8 @@ import { DELIVERY_WINDOW_MS, offerCutoff, offerDeadline } from "@/lib/spot-offer
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 type EmailEvent = { id: string; name: string; startsAt: Date; allDay: boolean; timeZone: string; cancellationReason: string | null; endsAt: Date | null; dueAt: Date | null };
 export function eventEmailContent(kind: string, event: EmailEvent, base: string, version?: number | null, participantId?: string | null, expiresAt?: Date | null) {
-  const logo = escape(new URL("/branding/campusdash-mark.svg", base).toString());
-  const brand = `<div style="margin-bottom:24px"><img src="${logo}" alt="CampusDash" width="48" height="48" style="display:block;margin-bottom:8px"><strong style="font-size:22px;color:#8C1515">CampusDash</strong></div>`;
+  const logo = escape(new URL("/branding/campusdash-logo.png", base).toString());
+  const brand = `<div style="margin-bottom:24px"><img src="${logo}" alt="CampusDash" width="180" style="display:block"></div>`;
   const when = event.startsAt.toLocaleString("en-US", { timeZone: event.timeZone, dateStyle: "full", ...(event.allDay ? {} : { timeStyle: "short" as const }) });
   const link = new URL(kind === "CANCELLED" ? "/" : `/offers/${encodeURIComponent(event.id)}`, base);
   if (kind === "CANCELLED") link.searchParams.set("event", event.id);

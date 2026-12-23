@@ -30,8 +30,8 @@ export async function sendStudentVerification(studentId: string, parentId: strin
   const link = new URL("/verify-student-email", base);
   link.searchParams.set("token", token);
   const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
-  const logo = escape(new URL("/branding/campusdash-mark.svg", base).toString());
-  const brand = `<div style="margin-bottom:24px"><img src="${logo}" alt="CampusDash" width="48" height="48" style="display:block;margin-bottom:8px"><strong style="font-size:22px;color:#8C1515">CampusDash</strong></div>`;
+  const logo = escape(new URL("/branding/campusdash-logo.png", base).toString());
+  const brand = `<div style="margin-bottom:24px"><img src="${logo}" alt="CampusDash" width="180" style="display:block"></div>`;
   try {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000), body: JSON.stringify({
       sender: { email: sender, name: process.env.BREVO_SENDER_NAME || "CampusDash" },

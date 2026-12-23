@@ -5,7 +5,7 @@ import { Suspense } from "react";
 export default function SignInPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-4">
-      <Image src="/branding/campusdash-logo.svg" alt="CampusDash" width={150} height={171} className="h-28 w-auto object-contain" priority />
+      <Image src="/branding/campusdash-logo.png" alt="CampusDash" width={150} height={150} className="h-32 w-auto object-contain" priority />
       <Suspense fallback={<p role="status" className="text-sm text-muted">Loading sign in…</p>}>
         <ClerkLoading>
           <p role="status" className="text-sm text-muted">Loading sign in…</p>
