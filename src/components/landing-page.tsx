@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const features = [
   { title: "Trips to and from college", icon: "route", tone: "bg-[#f3dddd] text-[#8c1515]", body: "Organize a trip, set the date and response deadline, and give everyone the details they need." },
@@ -43,6 +44,14 @@ export function LandingPage() {
     <section className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pb-24" aria-labelledby="welcome-heading">
       <div className="pointer-events-none absolute -left-32 top-12 size-72 rounded-full bg-[#8c1515]/15 blur-3xl" aria-hidden="true" />
       <div className="relative">
+        <Image
+          src="/branding/campusdash-logo.png"
+          alt="CampusDash"
+          width={180}
+          height={205}
+          className="mb-6 h-28 w-auto object-contain object-left sm:h-36"
+          priority
+        />
         <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d9a6a6] bg-[#f3dddd] px-3.5 py-2 text-xs font-bold uppercase tracking-wide text-[#8c1515]"><span className="size-2 rounded-full bg-[#8c1515]" aria-hidden="true" /> Made for college families</p>
         <h1 id="welcome-heading" className="max-w-xl text-5xl font-semibold leading-[1.04] tracking-tight text-balance sm:text-6xl lg:text-7xl">Make every college trip <span className="text-accent">a little easier.</span></h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-muted sm:text-xl">Plan rides, share packages, and stay connected to the parents and students heading to the same college.</p>

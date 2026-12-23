@@ -6,19 +6,21 @@ import { DELIVERY_WINDOW_MS, offerCutoff, offerDeadline } from "@/lib/spot-offer
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 type EmailEvent = { id: string; name: string; startsAt: Date; allDay: boolean; timeZone: string; cancellationReason: string | null; endsAt: Date | null; dueAt: Date | null };
 export function eventEmailContent(kind: string, event: EmailEvent, base: string, version?: number | null, participantId?: string | null, expiresAt?: Date | null) {
+  const logo = escape(new URL("/branding/campusdash-logo.png", base).toString());
+  const brand = `<div style="margin-bottom:24px"><img src="${logo}" alt="CampusDash" width="180" style="display:block"></div>`;
   const when = event.startsAt.toLocaleString("en-US", { timeZone: event.timeZone, dateStyle: "full", ...(event.allDay ? {} : { timeStyle: "short" as const }) });
   const link = new URL(kind === "CANCELLED" ? "/" : `/offers/${encodeURIComponent(event.id)}`, base);
   if (kind === "CANCELLED") link.searchParams.set("event", event.id);
   else { link.searchParams.set("version", String(version)); link.searchParams.set("participant", participantId || ""); }
   if (kind === "CANCELLED") {
     const text = `${event.name} has been cancelled.\n${when}\nReason: ${event.cancellationReason || "Contact the organizer for details."}\nView event: ${link}`;
-    return { subject: `Cancelled: ${event.name}`, textContent: text, htmlContent: `<h2>Event cancelled</h2><p>${escape(event.name)}</p><p>${escape(when)}</p><p style="white-space:pre-wrap">Reason: ${escape(event.cancellationReason || "Contact the organizer for details.")}</p><p><a href="${escape(link.toString())}">View event</a></p>` };
+     return { subject: `Cancelled: ${event.name}`, textContent: text, htmlContent: `${brand}<h2>Event cancelled</h2><p>${escape(event.name)}</p><p>${escape(when)}</p><p style="white-space:pre-wrap">Reason: ${escape(event.cancellationReason || "Contact the organizer for details.")}</p><p><a href="${escape(link.toString())}">View event</a></p>` };
   }
   const accept = new URL(link); accept.searchParams.set("intent", "accept");
   const decline = new URL(link); decline.searchParams.set("intent", "decline");
   const deadline = expiresAt?.toLocaleString("en-US", { timeZone: event.timeZone, dateStyle: "full", timeStyle: "long" });
   const instruction = deadline ? `Accept or decline by ${deadline} (${event.timeZone}).` : "Open the app to see your response deadline.";
-  return { subject: `Spot offered: ${event.name}`, textContent: `A spot is reserved for you in ${event.name}.\n${when}\n${instruction}\nAccept: ${accept}\nDecline: ${decline}\nSign in and confirm your choice. Opening a link does not accept or decline.`, htmlContent: `<h2>A spot is available</h2><p>${escape(event.name)}</p><p>${escape(when)}</p><p>${escape(instruction)}</p><p><a href="${escape(accept.toString())}">Accept spot</a> &nbsp; <a href="${escape(decline.toString())}">Decline spot</a></p><p>Sign in and confirm your choice. Opening a link does not accept or decline the offer.</p>` };
+   return { subject: `Spot offered: ${event.name}`, textContent: `A spot is reserved for you in ${event.name}.\n${when}\n${instruction}\nAccept: ${accept}\nDecline: ${decline}\nSign in and confirm your choice. Opening a link does not accept or decline.`, htmlContent: `${brand}<h2>A spot is available</h2><p>${escape(event.name)}</p><p>${escape(when)}</p><p>${escape(instruction)}</p><p><a href="${escape(accept.toString())}">Accept spot</a> &nbsp; <a href="${escape(decline.toString())}">Decline spot</a></p><p>Sign in and confirm your choice. Opening a link does not accept or decline the offer.</p>` };
 }
 
 // Durable outbox with a short lease. Provider idempotency keys reduce duplicate

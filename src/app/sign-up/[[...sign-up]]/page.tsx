@@ -13,7 +13,14 @@ export default async function SignUpPage() {
   const { userId } = await auth();
 
   if (!userId) {
-    return <RegistrationForm mode="signup" />;
+    return (
+      <RegistrationForm
+        mode="signup"
+        requireStudentEmailVerification={
+          process.env.VERCEL_ENV === "production"
+        }
+      />
+    );
   }
 
   const registration = await getRegistration(userId);
@@ -25,5 +32,13 @@ export default async function SignUpPage() {
   const user = await currentUser();
   const accountEmail = user?.primaryEmailAddress?.emailAddress ?? "";
 
-  return <RegistrationForm mode="onboarding" accountEmail={accountEmail} />;
+  return (
+    <RegistrationForm
+      mode="onboarding"
+      accountEmail={accountEmail}
+      requireStudentEmailVerification={
+        process.env.VERCEL_ENV === "production"
+      }
+    />
+  );
 }

@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false },
   icons: {
-    icon: "/icons/icon.svg",
-    apple: "/icons/icon.svg",
+    icon: "/branding/campusdash-mark.svg",
+    apple: "/branding/campusdash-mark.svg",
   },
 };
 
