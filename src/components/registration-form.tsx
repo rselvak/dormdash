@@ -2,6 +2,7 @@
 
 import { useSignUp } from "@clerk/nextjs";
 import Link from "next/link";
+import Image from "next/image";
 import {
   useMemo,
   useState,
@@ -418,6 +419,7 @@ export function RegistrationForm({
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+      <Image src="/branding/campusdash-logo.svg" alt="CampusDash" width={150} height={171} className="mb-6 h-28 w-auto object-contain object-left" priority />
       <header>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
           Registration
