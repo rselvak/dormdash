@@ -32,7 +32,7 @@ function FeatureIcon({ name, className = "size-6" }: { name: IconName; className
 }
 
 const faqs = [
-  ["Who is DormDash for?", "DormDash is for parents and families coordinating trips, rides, packages, and campus plans for their college students."],
+  ["Who is CampusDash for?", "CampusDash is for parents and families coordinating trips, rides, packages, and campus plans for their college students."],
   ["Can I create my own event?", "Yes. Create an event, choose the college and trip details, set capacity, and decide whether others can join a waiting list."],
   ["What happens when an event is full?", "If the organizer enables a waiting list, families can join it. When someone withdraws, the next eligible participant is offered the available place."],
   ["Is my information private?", "Private drafts stay with their organizer. Published events are discoverable by the relevant college community, while account access is protected by secure sign-in."],
@@ -47,12 +47,12 @@ export function LandingPage() {
         <h1 id="welcome-heading" className="max-w-xl text-5xl font-semibold leading-[1.04] tracking-tight text-balance sm:text-6xl lg:text-7xl">Make every college trip <span className="text-accent">a little easier.</span></h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-muted sm:text-xl">Plan rides, share packages, and stay connected to the parents and students heading to the same college.</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/sign-up" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow-lg shadow-[#7c3aed]/20 transition-transform hover:-translate-y-0.5">Join DormDash <span className="ml-2" aria-hidden="true">→</span></Link>
+          <Link href="/sign-up" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow-lg shadow-[#7c3aed]/20 transition-transform hover:-translate-y-0.5">Join CampusDash <span className="ml-2" aria-hidden="true">→</span></Link>
           <Link href="#features" className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-border bg-card px-6 py-3 text-sm font-bold transition-colors hover:border-accent">See what you can do</Link>
         </div>
         <p className="mt-5 text-sm text-muted">Create your profile, add your student, and find your college community.</p>
       </div>
-      <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-label="Example DormDash trip">
+      <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-label="Example CampusDash trip">
         <div className="absolute -right-4 -top-5 size-24 rounded-full bg-[#06b6d4]/30 blur-sm" aria-hidden="true" />
         <div className="relative rounded-[2rem] border border-[#4c1d95] bg-gradient-to-br from-[#2e1065] via-[#18181b] to-[#083344] p-5 shadow-2xl shadow-[#7c3aed]/20 sm:p-7">
           <div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[.18em] text-[#a1a1aa]">Next up</span><span className="rounded-full bg-[#1a2e05] px-3 py-1 text-xs font-bold text-[#bef264]">3 places open</span></div>
@@ -69,7 +69,7 @@ export function LandingPage() {
     </section>
 
     <section id="features" aria-labelledby="features-heading" className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:pb-28">
-      <div className="mb-9 max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.18em] text-accent">One place for the whole plan</p><h2 id="features-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Everything your college community needs.</h2><p className="mt-4 text-base leading-7 text-muted">From the first ride request to the final drop-off, DormDash keeps the details easy to find and simple to share.</p></div>
+      <div className="mb-9 max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.18em] text-accent">One place for the whole plan</p><h2 id="features-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Everything your college community needs.</h2><p className="mt-4 text-base leading-7 text-muted">From the first ride request to the final drop-off, CampusDash keeps the details easy to find and simple to share.</p></div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(feature => <article key={feature.title} className="rounded-3xl border border-border bg-card p-5 shadow-sm transition-transform hover:-translate-y-1 hover:shadow-lg sm:p-6"><span className={`mb-5 flex size-12 items-center justify-center rounded-2xl ${feature.tone}`}><FeatureIcon name={feature.icon} /></span><h3 className="text-lg font-semibold">{feature.title}</h3><p className="mt-2 text-sm leading-6 text-muted">{feature.body}</p></article>)}</div>
     </section>
 
@@ -82,6 +82,6 @@ export function LandingPage() {
 
     <section id="faq" aria-labelledby="faq-heading" className="mx-auto mb-20 w-full max-w-3xl px-4 sm:px-6"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-accent">Questions, answered</p><h2 id="faq-heading" className="mt-3 text-3xl font-semibold tracking-tight">Good to know before you join.</h2></div><div className="mt-8 divide-y divide-border rounded-3xl border border-border bg-card px-5 sm:px-8">{faqs.map(([question, answer]) => <details key={question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">{question}<span className="text-xl text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{answer}</p></details>)}</div></section>
 
-    <section className="mx-auto mb-16 w-full max-w-6xl px-4 sm:px-6"><div className="rounded-[2rem] bg-accent px-6 py-10 text-center text-white shadow-xl shadow-[#7c3aed]/20 sm:px-10 sm:py-14"><h2 className="text-3xl font-semibold sm:text-4xl">Make the next trip a shared one.</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#ede9fe]">A ride, a package, a plan to meet your student. Bring your college community along with DormDash.</p><Link href="/sign-up" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-[#84cc16] px-6 py-3 text-sm font-bold text-[#09090b] transition-colors hover:bg-[#a3e635]">Create your account</Link></div></section>
+    <section className="mx-auto mb-16 w-full max-w-6xl px-4 sm:px-6"><div className="rounded-[2rem] bg-accent px-6 py-10 text-center text-white shadow-xl shadow-[#7c3aed]/20 sm:px-10 sm:py-14"><h2 className="text-3xl font-semibold sm:text-4xl">Make the next trip a shared one.</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#ede9fe]">A ride, a package, a plan to meet your student. Bring your college community along with CampusDash.</p><Link href="/sign-up" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-[#84cc16] px-6 py-3 text-sm font-bold text-[#09090b] transition-colors hover:bg-[#a3e635]">Create your account</Link></div></section>
   </div>;
 }
