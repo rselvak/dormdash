@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Show, UserButton } from "@clerk/nextjs";
 
 import { siteConfig } from "@/lib/site";
@@ -12,33 +13,29 @@ function ProfileIcon() {
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isActive = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <Image
-            src="/branding/campusdash-mark.svg"
+            src="/branding/campusdash-logo.png"
             alt=""
-            width={32}
-            height={32}
-            className="size-8 rounded-lg"
+            width={40}
+            height={40}
+            className="size-9 rounded-lg object-contain"
             aria-hidden="true"
           />
           <span className="font-display text-base font-extrabold tracking-tight">{siteConfig.name}</span>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm md:flex">
-          <Link
-            href="/"
-            className="text-muted transition-colors hover:text-foreground"
-          >
+          <Link href="/" className={`rounded-full px-3 py-2 transition-colors ${isActive("/") ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"}`}>
             Home
           </Link>
-          <Link href="/my-events" className="text-muted transition-colors hover:text-foreground">My Events</Link>
-          <Link
-            href="/dashboard"
-            className="text-muted transition-colors hover:text-foreground"
-          >
+          <Link href="/my-events" className={`rounded-full px-3 py-2 transition-colors ${isActive("/my-events") ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"}`}>My Events</Link>
+          <Link href="/dashboard" className={`rounded-full px-3 py-2 transition-colors ${isActive("/dashboard") ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"}`}>
             Search
           </Link>
         </nav>
@@ -68,10 +65,10 @@ export function SiteHeader() {
           </Show>
         </div>
       </div>
-      <nav aria-label="Mobile navigation" className="flex justify-center gap-6 border-t border-border px-4 py-3 text-sm md:hidden">
-        <Link href="/" className="text-muted hover:text-foreground">Home</Link>
-        <Link href="/my-events" className="text-muted hover:text-foreground">My Events</Link>
-        <Link href="/dashboard" className="text-muted hover:text-foreground">Search</Link>
+      <nav aria-label="Mobile navigation" className="flex justify-center gap-2 border-t border-border px-4 py-2 text-sm md:hidden">
+        <Link href="/" className={`rounded-full px-3 py-2 ${isActive("/") ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"}`}>Home</Link>
+        <Link href="/my-events" className={`rounded-full px-3 py-2 ${isActive("/my-events") ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"}`}>My Events</Link>
+        <Link href="/dashboard" className={`rounded-full px-3 py-2 ${isActive("/dashboard") ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"}`}>Search</Link>
       </nav>
     </header>
   );
