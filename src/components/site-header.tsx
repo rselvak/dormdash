@@ -21,7 +21,7 @@ export function SiteHeader() {
           >
             C
           </span>
-          <span className="text-base tracking-tight">{siteConfig.name}</span>
+          <span className="font-display text-base font-extrabold tracking-tight">{siteConfig.name}</span>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm md:flex">
@@ -50,7 +50,7 @@ export function SiteHeader() {
             </Link>
             <Link
               href="/sign-up"
-              className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+              className="font-display inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-extrabold text-accent-foreground transition-opacity hover:opacity-90"
             >
               Sign up
             </Link>

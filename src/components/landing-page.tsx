@@ -47,8 +47,8 @@ export function LandingPage() {
         <h1 id="welcome-heading" className="max-w-xl text-5xl font-semibold leading-[1.04] tracking-tight text-balance sm:text-6xl lg:text-7xl">Make every college trip <span className="text-accent">a little easier.</span></h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-muted sm:text-xl">Plan rides, share packages, and stay connected to the parents and students heading to the same college.</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/sign-up" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow-lg shadow-[#8c1515]/20 transition-transform hover:-translate-y-0.5">Join CampusDash <span className="ml-2" aria-hidden="true">→</span></Link>
-          <Link href="#features" className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-border bg-card px-6 py-3 text-sm font-bold transition-colors hover:border-accent">See what you can do</Link>
+          <Link href="/sign-up" className="font-display inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-extrabold text-accent-foreground shadow-lg shadow-[#8c1515]/20 transition-transform hover:-translate-y-0.5">Join CampusDash <span className="ml-2" aria-hidden="true">→</span></Link>
+          <Link href="#features" className="font-display inline-flex min-h-12 items-center justify-center rounded-full border-2 border-border bg-card px-6 py-3 text-sm font-extrabold transition-colors hover:border-accent">See what you can do</Link>
         </div>
         <p className="mt-5 text-sm text-muted">Create your profile, add your student, and find your college community.</p>
       </div>
