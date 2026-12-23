@@ -1,4 +1,4 @@
-# My App
+# CampusDash
 
 A mobile-first web application with authentication, security headers, and a
 test → production CI/CD pipeline.

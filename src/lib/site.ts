@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "Dorm Dash",
-  shortName: "Dorm Dash",
+  name: "CampusDash",
+  shortName: "CampusDash",
   description:
-    "Coordinate college trips, shared rides, and package deliveries with other parents. Find events, join waiting lists, and manage your plans with DormDash.",
+    "Coordinate college trips, shared rides, and package deliveries with other parents. Find events, join waiting lists, and manage your plans with CampusDash.",
 } as const;

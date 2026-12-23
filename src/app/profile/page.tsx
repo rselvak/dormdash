@@ -218,7 +218,7 @@ export default async function ProfilePage() {
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
             Your account is created, but we do not have your family details yet.
-            Add the parent and student information to start using DormDash.
+            Add the parent and student information to start using CampusDash.
           </p>
           <Link
             href="/sign-up"
