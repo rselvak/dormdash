@@ -25,6 +25,7 @@ type StudentFieldsProps = {
   errorPrefix: string;
   errors: Record<string, string>;
   onChange: (patch: Partial<StudentDraft>) => void;
+  requireCollegeEmailVerification?: boolean;
   onRemove?: () => void;
   className?: string;
 };
@@ -36,6 +37,7 @@ export function StudentFields({
   errorPrefix,
   errors,
   onChange,
+  requireCollegeEmailVerification = false,
   onRemove,
   className,
 }: StudentFieldsProps) {
@@ -114,12 +116,12 @@ export function StudentFields({
           />
           </div>
           <label className="flex cursor-pointer items-center gap-2 text-xs font-medium">
-            <input type="checkbox" role="switch" checked={value.verifyCollegeEmail ?? false} onChange={event => onChange({ verifyCollegeEmail: event.target.checked })} className="peer sr-only"/>
+             <input type="checkbox" role="switch" checked={requireCollegeEmailVerification || (value.verifyCollegeEmail ?? false)} disabled={requireCollegeEmailVerification} onChange={event => onChange({ verifyCollegeEmail: event.target.checked })} className="peer sr-only"/>
             <span aria-hidden="true" className="relative h-5 w-9 shrink-0 rounded-full bg-border transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"/>
-            Verify college email
-          </label>
-          </div>
-          <p className="mt-1 text-xs text-muted">{value.verifyCollegeEmail ? `A verification link will be sent after saving. ${collegeEmailDomains(value.college).map(domain => "@" + domain).join(", ") || "Choose a supported college."}` : "Optional. Off means no email verification is needed."}</p>
+             Verify college email{requireCollegeEmailVerification ? " (required)" : ""}
+           </label>
+           </div>
+           <p className="mt-1 text-xs text-muted">{value.verifyCollegeEmail || requireCollegeEmailVerification ? `A verification link will be sent after saving. ${collegeEmailDomains(value.college).map(domain => "@" + domain).join(", ") || "Choose a supported college."}` : "Optional. Off means no email verification is needed."}</p>
         </Field>
 
         <Field
