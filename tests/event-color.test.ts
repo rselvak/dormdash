@@ -16,8 +16,8 @@ describe("event colors", () => {
     expect(eventColorStyle("#ff0000", "CARPOOL").color).toBe("#000000");
   });
   it("uses type colors for old events without a saved color", () => {
-    expect(eventColorStyle(null, "COLLEGE_PICKUP").backgroundColor).toBe("#2563eb");
-    expect(eventColorStyle(null, "ANNOUNCEMENT").backgroundColor).toBe("#db2777");
-    expect(eventColorStyle("invalid", "CARPOOL").backgroundColor).toBe("#7c3aed");
+    expect(eventColorStyle(null, "COLLEGE_PICKUP").backgroundColor).toBe("#8c1515");
+    expect(eventColorStyle(null, "ANNOUNCEMENT").backgroundColor).toBe("#6b1111");
+    expect(eventColorStyle("invalid", "CARPOOL").backgroundColor).toBe("#b83b3b");
   });
 });

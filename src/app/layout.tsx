@@ -44,7 +44,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { color: "#09090B" },
+    { color: "#FAF9F6" },
   ],
 };
 
