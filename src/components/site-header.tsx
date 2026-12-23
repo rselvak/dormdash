@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Show, UserButton } from "@clerk/nextjs";
 
 import { siteConfig } from "@/lib/site";
@@ -15,12 +16,14 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-          <span
-            aria-hidden
-            className="grid size-7 place-items-center rounded-lg bg-accent text-sm font-bold text-accent-foreground"
-          >
-            C
-          </span>
+          <Image
+            src="/branding/campusdash-mark.svg"
+            alt=""
+            width={32}
+            height={32}
+            className="size-8 rounded-lg"
+            aria-hidden="true"
+          />
           <span className="font-display text-base font-extrabold tracking-tight">{siteConfig.name}</span>
         </Link>
 
