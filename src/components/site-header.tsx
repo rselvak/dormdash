@@ -44,13 +44,13 @@ export function SiteHeader() {
           <Show when="signed-out">
             <Link
               href="/sign-in"
-              className="inline-flex h-10 items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:text-foreground"
+              className={`inline-flex h-10 items-center rounded-full px-4 text-sm font-medium transition-colors ${isActive("/sign-in") ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"}`}
             >
               Sign in
             </Link>
             <Link
               href="/sign-up"
-              className="font-display inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-extrabold text-accent-foreground transition-opacity hover:opacity-90"
+              className={`font-display inline-flex h-10 items-center rounded-full px-4 text-sm font-extrabold transition-colors ${isActive("/sign-up") ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"}`}
             >
               Sign up
             </Link>
