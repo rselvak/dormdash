@@ -27,7 +27,7 @@ export function SiteHeader() {
             className="size-9 rounded-lg object-contain"
             aria-hidden="true"
           />
-          <span className="font-display text-base font-extrabold tracking-tight">{siteConfig.name}</span>
+          <span className="font-display text-base font-extrabold tracking-tight">campusdash</span>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm md:flex">
