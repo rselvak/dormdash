@@ -22,11 +22,36 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://campusdash.org"),
   title: {
     default: siteConfig.name,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    url: "https://campusdash.org/",
+    images: [
+      {
+        url: "/branding/campusdash-social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "CampusDash",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: ["/branding/campusdash-social-preview.png"],
+  },
   applicationName: siteConfig.name,
   manifest: "/manifest.webmanifest",
   appleWebApp: {
