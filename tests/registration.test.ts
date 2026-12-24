@@ -145,6 +145,23 @@ describe("registrationSchema", () => {
     );
   });
 
+  it("reports when the parent email matches a student email", () => {
+    const result = registrationSchema.safeParse({
+      ...validRegistration,
+      students: [
+        { ...validRegistration.students[0], email: validRegistration.parent.email },
+      ],
+    });
+
+    expect(result.success).toBe(false);
+    if (result.success) return;
+
+    expect(toFieldErrors(result.error)).toHaveProperty(
+      "students.0.email",
+      "Parent email cannot be the same as student email.",
+    );
+  });
+
   it("rejects a college that is not in the California list", () => {
     const result = registrationSchema.safeParse({
       ...validRegistration,
