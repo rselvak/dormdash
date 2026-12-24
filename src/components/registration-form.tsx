@@ -847,9 +847,29 @@ export function RegistrationForm({
                     : "Saving…"
                   : isSignUp
                     ? "Create account"
-                    : "Save registration"}
+                : "Save registration"}
             </button>
           </div>
+
+          {isSignUp ? (
+            <p className="mt-4 text-right text-xs leading-5 text-muted">
+              By creating an account, you agree to the{" "}
+              <Link
+                href="/terms"
+                className="font-medium text-accent underline-offset-4 hover:underline"
+              >
+                Terms of Service
+              </Link>{" "}
+              and acknowledge the{" "}
+              <Link
+                href="/privacy"
+                className="font-medium text-accent underline-offset-4 hover:underline"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </p>
+          ) : null}
 
           {busy ? (
             <p role="status" className="mt-3 text-xs text-muted sm:text-right">
